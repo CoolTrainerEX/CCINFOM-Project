@@ -1,6 +1,5 @@
 {
   "plugins": [
-    "prettier-plugin-tailwindcss",
     "prettier-plugin-nginx",
     "prettier-plugin-jsdoc"
   ]
