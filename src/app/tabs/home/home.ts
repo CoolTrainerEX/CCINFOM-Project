@@ -1,10 +1,10 @@
 import { Component } from "@angular/core";
-import { List } from "../../list/list";
 import { Stats } from "../../stats/stats";
+import { RunsList } from "../../runs/runs-list/runs-list";
 
 @Component({
   selector: "app-home",
-  imports: [List, Stats],
+  imports: [RunsList, Stats],
   templateUrl: "./home.html",
   styleUrl: "./home.css",
 })

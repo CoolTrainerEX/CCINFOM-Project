@@ -3,7 +3,7 @@ import { RouterLink, RouterOutlet } from "@angular/router";
 import { invoke } from "@tauri-apps/api/core";
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 import { faBars, faUser } from "@fortawesome/free-solid-svg-icons";
-import { Tab } from "./tab";
+import { Tab } from "./tabs/tab";
 
 @Component({
   selector: "app-root",
@@ -25,6 +25,7 @@ export class AppComponent {
     { display: "Run", route: "run" },
     { display: "Social", route: "social" },
   ];
+
   // greetingMessage = "";
 
   // greet(event: SubmitEvent, name: string): void {

@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import Database, { QueryResult } from "@tauri-apps/plugin-sql";
+import { Query } from "./query";
 
 /**
  * Database service to interact with the backend {@link Database}
@@ -40,14 +41,10 @@ export class Db {
    *
    * @author Justin Ryan Uy
    * @param query SQL query
-   * @param bindValues Values of bindings in query
    * @returns Query result
    */
-  public async execute(
-    query: string,
-    bindValues?: unknown[],
-  ): Promise<QueryResult> {
-    return await this.db.execute(query, bindValues);
+  public async execute(query: Query): Promise<QueryResult> {
+    return await this.db.execute(query.query, query.bindvalues);
   }
 
   /**
@@ -56,10 +53,9 @@ export class Db {
    * @author Justin Ryan Uy
    * @template T Query result type
    * @param query SQL query
-   * @param bindValues Values of bindings in query
    * @returns Query result
    */
-  public async select<T>(query: string, bindValues?: unknown[]): Promise<T> {
-    return await this.db.select(query, bindValues);
+  public async select<T>(query: Query): Promise<T> {
+    return await this.db.select(query.query, query.bindvalues);
   }
 }
