@@ -11,7 +11,5 @@ RUN pnpm run build
 
 FROM nginx
 WORKDIR /usr/bin/app
-USER node
-COPY --chown=node:node nginx.nginx /etc/nginx/
-RUN mv /etc/nginx/nginx.conf /etc/nginx/nginx.nginx
-COPY --chown=node:node --from=build /usr/src/app/dist/web/browser /usr/share/nginx/html
+COPY nginx.nginx /etc/nginx/nginx.conf
+COPY --from=build /usr/src/app/dist/ccinfom-project/browser /usr/share/nginx/html
