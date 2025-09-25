@@ -6,6 +6,7 @@ import { faBars, faUser } from "@fortawesome/free-solid-svg-icons";
 import { Tab } from "./tabs/tab";
 import { Session } from "./session";
 import { Db } from "./db/db";
+import { User } from "./users/user/user";
 
 @Component({
   selector: "app-root",
@@ -16,7 +17,7 @@ import { Db } from "./db/db";
 export class AppComponent {
   public readonly faBars = faBars;
   public readonly faUser = faUser;
-  public userId?: number;
+  public userId?: User;
 
   /**
    * List of tabs
@@ -44,15 +45,6 @@ export class AppComponent {
     });
 
     session.login("a");
-  }
-
-  public a: User;
-
-  public async ap() {
-    this.a = await this.db.select({
-      query: "SELECT user_id FROM users WHERE name = ?",
-      bindvalues: ["a"],
-    });
   }
 
   // greetingMessage = "";
