@@ -1,4 +1,1 @@
-import { Result } from "./result";
-
-export interface Subscription extends Result {
-}
+export interface Subscription {}

@@ -1,4 +1,1 @@
-import { Result } from "./result";
-
-export interface Leaderboard extends Result {
-}
+export interface Leaderboard {}

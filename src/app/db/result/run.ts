@@ -1,4 +1,1 @@
-import { Result } from "./result";
-
-export interface Run extends Result {
-}
+export interface Run {}
