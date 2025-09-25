@@ -1,6 +1,7 @@
 {
   "plugins": [
     "prettier-plugin-nginx",
-    "prettier-plugin-jsdoc"
+    "prettier-plugin-jsdoc",
+    "prettier-plugin-sql"
   ]
 }

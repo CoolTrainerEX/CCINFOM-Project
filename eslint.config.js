@@ -4,6 +4,7 @@ const tseslint = require("typescript-eslint");
 const angular = require("angular-eslint");
 const eslintPluginPrettierRecommended = require("eslint-plugin-prettier/recommended");
 const eslintPluginTsdoc = require("eslint-plugin-tsdoc");
+const eslintPluginSql = require("eslint-plugin-sql");
 
 module.exports = tseslint.config(
   {
@@ -49,8 +50,35 @@ module.exports = tseslint.config(
     extends: [
       ...angular.configs.templateRecommended,
       ...angular.configs.templateAccessibility,
-      eslintPluginPrettierRecommended
+      eslintPluginPrettierRecommended,
     ],
     rules: {},
-  }
+  },
+  {
+    files: ["**/*.sql"],
+    plugins: {
+      sql: eslintPluginSql.default,
+    },
+    rules: {
+      "sql/format": [
+        2,
+        {
+          ignoreExpressions: false,
+          ignoreInline: true,
+          ignoreTagless: true,
+        },
+      ],
+      "sql/no-unsafe-query": [
+        2,
+        {
+          allowLiteral: false,
+        },
+      ],
+    },
+    settings: {
+      sql: {
+        placeholderRule: "\\?",
+      },
+    },
+  },
 );
