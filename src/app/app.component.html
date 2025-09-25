@@ -33,3 +33,17 @@
 <main class="container">
   <router-outlet />
 </main>
+
+<button (click)="ap()">({{ typeof a }})</button>
+
+<dialog class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box">
+    <h3 class="text-lg font-bold">Hello!</h3>
+    <p class="py-4">{{ userId }}</p>
+    <div class="modal-action">
+      <form method="dialog">
+        <button class="btn">Login</button>
+      </form>
+    </div>
+  </div>
+</dialog>

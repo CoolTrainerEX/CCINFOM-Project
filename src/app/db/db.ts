@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import Database, { QueryResult } from "@tauri-apps/plugin-sql";
 import { Query } from "./query";
+import { Result } from "./result/result";
 
 /**
  * Database service to interact with the backend {@link Database}
@@ -16,25 +17,7 @@ export class Db {
    *
    * @author Justin Ryan Uy
    */
-  private db!: Database;
-
-  /**
-   * Constructor to initialize {@link Database}
-   *
-   * @author Justin Ryan Uy
-   */
-  public constructor() {
-    this.initDb();
-  }
-
-  /**
-   * Async function called by the constructor to initialize {@link Database}
-   *
-   * @author Justin Ryan Uy
-   */
-  private async initDb() {
-    this.db = await Database.load("mysql://root:password@localhost/db_name");
-  }
+  private db = Database.load("mysql://root:password@localhost/datapace");
 
   /**
    * Takes an execute query for {@link Database}
@@ -44,7 +27,7 @@ export class Db {
    * @returns Query result
    */
   public async execute(query: Query): Promise<QueryResult> {
-    return await this.db.execute(query.query, query.bindvalues);
+    return await (await this.db).execute(query.query, query.bindvalues);
   }
 
   /**
@@ -55,7 +38,7 @@ export class Db {
    * @param query SQL query
    * @returns Query result
    */
-  public async select<T>(query: Query): Promise<T> {
-    return await this.db.select(query.query, query.bindvalues);
+  public async select(query: Query): Promise<Result[]> {
+    return await (await this.db).select(query.query, query.bindvalues);
   }
 }

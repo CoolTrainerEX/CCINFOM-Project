@@ -1,7 +1,6 @@
-import { Component, Input } from "@angular/core";
-import { Query } from "../../query";
-import { Db } from "../../db";
+import { Component, Input, Query } from "@angular/core";
 import { RunsListResult } from "./runs-list-result";
+import { Db } from "../../db/db";
 
 @Component({
   selector: "app-runs-list",

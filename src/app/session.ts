@@ -1,5 +1,7 @@
 import { Injectable } from "@angular/core";
-import { Db } from "./db";
+import { BehaviorSubject, Observable, of } from "rxjs";
+import { Db } from "./db/db";
+import { User } from "./db/result/user";
 
 /**
  * Service to hold session data
@@ -15,17 +17,17 @@ export class Session {
    *
    * @author Justin Ryan Uy
    */
-  private userId?: number;
+  private user = new BehaviorSubject<User | undefined>(undefined);
 
-  constructor(private readonly db: Db) {}
+  public constructor(private readonly db: Db) {}
 
   /**
    * Gets the active user ID
    *
    * @author Justin Ryan Uy
    */
-  public get getUserId(): number | undefined {
-    return this.userId;
+  public get getUserId(): Observable<User | undefined> {
+    return this.user;
   }
 
   /**
@@ -35,13 +37,22 @@ export class Session {
    * @param name Username
    */
   public async login(name: string) {
-    this.userId = await this.db.select({
-      query: "SELECT user_id FROM users WHERE name = ?",
-      bindvalues: [name],
-    });
+    this.user.next(
+      (
+        (await this.db.select({
+          query: "SELECT user_id FROM users WHERE name = ?",
+          bindvalues: [name],
+        })) as Array<{ user_id: number }>
+      )[0].user_id,
+    );
   }
 
+  /**
+   * Logs out the current user
+   *
+   * @author Justin Ryan Uy
+   */
   public logout() {
-    this.userId = undefined;
+    this.user.next(undefined);
   }
 }
