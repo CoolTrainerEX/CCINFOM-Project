@@ -6,6 +6,7 @@ import { faBars, faUser } from "@fortawesome/free-solid-svg-icons";
 import { Tab } from "./tabs/tab";
 import { Session } from "./session";
 import { User } from "./db/result/user";
+import { Login } from "./login/login";
 
 @Component({
   selector: "app-root",
@@ -37,8 +38,6 @@ export class AppComponent {
    */
   public constructor(private readonly session: Session) {
     session.getUser.subscribe((value) => (this.user = value));
-    session.getUser.subscribe((value) => console.log(value));
-    session.login("a");
   }
 
   // greetingMessage = "";

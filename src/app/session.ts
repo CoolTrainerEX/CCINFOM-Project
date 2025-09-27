@@ -35,15 +35,15 @@ export class Session {
    *
    * @author Justin Ryan Uy
    * @param name Username
+   * @returns Boolean value if user is found
    */
   public async login(name: string) {
-    this.user.next(
-      (
-        (await (
-          await this.db.getDb
-        ).select("SELECT * FROM users WHERE name = ?", [name])) as User[]
-      )[0],
-    );
+    const [user] = (await (
+      await this.db.getDb
+    ).select("SELECT * FROM users WHERE name = ?", [name])) as User[];
+
+    if (user) this.user.next(user);
+    return !!user;
   }
 
   /**
@@ -53,5 +53,15 @@ export class Session {
    */
   public logout() {
     this.user.next(undefined);
+  }
+
+  /**
+   * Checks if there is an active user
+   *
+   * @author Justin Ryan Uy
+   * @returns Boolean value if user is logged in
+   */
+  public isLoggedIn() {
+    return !!this.user.getValue();
   }
 }
