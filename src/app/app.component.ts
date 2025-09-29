@@ -1,12 +1,11 @@
-import { Component, OnInit } from "@angular/core";
+import { Component } from "@angular/core";
 import { RouterLink, RouterOutlet } from "@angular/router";
 import { invoke } from "@tauri-apps/api/core";
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 import { faBars, faUser } from "@fortawesome/free-solid-svg-icons";
 import { Tab } from "./tabs/tab";
 import { Session } from "./session";
-import { Db } from "./db/db";
-import { User } from "./users/user/user";
+import { UserEntry } from "./db/entry/user-entry";
 
 @Component({
   selector: "app-root",
@@ -17,13 +16,14 @@ import { User } from "./users/user/user";
 export class AppComponent {
   public readonly faBars = faBars;
   public readonly faUser = faUser;
-  public userId?: User;
+  public user?: UserEntry;
 
   /**
-   * List of tabs
+   * List of `tabs`
    *
    * @private
    * @author Justin Ryan Uy
+   * @see {@link Tab}
    */
   public readonly tabs: Tab[] = [
     { display: "Run", route: "run" },
@@ -31,20 +31,13 @@ export class AppComponent {
   ];
 
   /**
-   * Constructor to initialize the current user
+   * Constructor to initialize the current {@link user}
    *
    * @author Justin Ryan Uy
    * @param session Session service
    */
-  public constructor(
-    private readonly session: Session,
-    private readonly db: Db,
-  ) {
-    session.getUserId.subscribe((value) => {
-      this.userId = value;
-    });
-
-    session.login("a");
+  public constructor(private readonly session: Session) {
+    session.user.subscribe((value) => (this.user = value));
   }
 
   // greetingMessage = "";

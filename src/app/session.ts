@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
-import { BehaviorSubject, Observable, of } from "rxjs";
+import { BehaviorSubject, Observable } from "rxjs";
 import { Db } from "./db/db";
-import { User } from "./db/result/user";
+import { UserEntry } from "./db/entry/user-entry";
 
 /**
  * Service to hold session data
@@ -13,46 +13,58 @@ import { User } from "./db/result/user";
 })
 export class Session {
   /**
-   * ID of current active user
+   * Current active `user`
    *
    * @author Justin Ryan Uy
    */
-  private user = new BehaviorSubject<User | undefined>(undefined);
+  #user = new BehaviorSubject<UserEntry | undefined>(undefined);
 
   public constructor(private readonly db: Db) {}
 
   /**
-   * Gets the active user ID
+   * Gets the active {@link user}
    *
    * @author Justin Ryan Uy
    */
-  public get getUserId(): Observable<User | undefined> {
-    return this.user;
+  public get user(): Observable<UserEntry | undefined> {
+    return this.#user;
   }
 
   /**
-   * Logs the user in by getting the user ID from {@link Db}
+   * Logs the {@link user} in by getting the `user` from {@link Db}
    *
    * @author Justin Ryan Uy
    * @param name Username
+   * @param password Password
+   * @returns `boolean` value if `user` is found
    */
-  public async login(name: string) {
-    this.user.next(
-      (
-        (await this.db.select({
-          query: "SELECT user_id FROM users WHERE name = ?",
-          bindvalues: [name],
-        })) as Array<{ user_id: number }>
-      )[0].user_id,
+  public async login(name: string, password: string) {
+    const [user] = await this.db.select(
+      UserEntry,
+      "WHERE name = ? AND password = ?",
+      [name, password],
     );
+
+    if (user) this.#user.next(user);
+    return !!user;
   }
 
   /**
-   * Logs out the current user
+   * Logs out the current {@link user}
    *
    * @author Justin Ryan Uy
    */
   public logout() {
-    this.user.next(undefined);
+    this.#user.next(undefined);
+  }
+
+  /**
+   * Checks if there is an active {@link user}
+   *
+   * @author Justin Ryan Uy
+   * @returns `boolean` value if {@link user} is logged in
+   */
+  public isLoggedIn() {
+    return !!this.#user.getValue();
   }
 }

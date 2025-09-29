@@ -1,11 +1,9 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
 
 @Component({
-  selector: 'app-social',
+  selector: "app-social",
   imports: [],
-  templateUrl: './social.html',
-  styleUrl: './social.css'
+  templateUrl: "./social.html",
+  styleUrl: "./social.css",
 })
-export class Social {
-
-}
+export class Social {}

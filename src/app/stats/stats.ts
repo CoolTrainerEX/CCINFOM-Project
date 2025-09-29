@@ -1,11 +1,9 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
 
 @Component({
-  selector: 'app-stats',
+  selector: "app-stats",
   imports: [],
-  templateUrl: './stats.html',
-  styleUrl: './stats.css'
+  templateUrl: "./stats.html",
+  styleUrl: "./stats.css",
 })
-export class Stats {
-
-}
+export class Stats {}

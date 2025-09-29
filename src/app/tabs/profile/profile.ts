@@ -1,11 +1,9 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
 
 @Component({
-  selector: 'app-profile',
+  selector: "app-profile",
   imports: [],
-  templateUrl: './profile.html',
-  styleUrl: './profile.css'
+  templateUrl: "./profile.html",
+  styleUrl: "./profile.css",
 })
-export class Profile {
-
-}
+export class Profile {}

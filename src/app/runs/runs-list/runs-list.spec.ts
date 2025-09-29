@@ -1,23 +1,22 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { RunsList } from './runs-list';
+import { RunsList } from "./runs-list";
 
-describe('RunsList', () => {
+describe("RunsList", () => {
   let component: RunsList;
   let fixture: ComponentFixture<RunsList>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RunsList]
-    })
-    .compileComponents();
+      imports: [RunsList],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(RunsList);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

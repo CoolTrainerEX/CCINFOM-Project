@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { Session } from './session';
+import { Session } from "./session";
 
-describe('Session', () => {
+describe("Session", () => {
   let service: Session;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('Session', () => {
     service = TestBed.inject(Session);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

@@ -1,11 +1,9 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
 
 @Component({
-  selector: 'app-leaderboard',
+  selector: "app-leaderboard",
   imports: [],
-  templateUrl: './leaderboard.html',
-  styleUrl: './leaderboard.css'
+  templateUrl: "./leaderboard.html",
+  styleUrl: "./leaderboard.css",
 })
-export class Leaderboard {
-
-}
+export class Leaderboard {}
