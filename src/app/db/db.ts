@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import Database from "@tauri-apps/plugin-sql";
+import Database, { QueryResult } from "@tauri-apps/plugin-sql";
 import { EntryClass } from "./entry/entry-class";
 
 /**
@@ -29,21 +29,89 @@ export class Db {
   }
 
   /**
+   * Does an `INSERT` query into the {@link Database}
+   *
+   * @author Justin Ryan Uy
+   * @template T Entry type
+   * @param values Values to `INSERT`
+   * @param param0 Table entry class
+   * @returns Query result
+   */
+  public async create<T>(
+    { data }: EntryClass<T>,
+    values: T[],
+  ): Promise<QueryResult> {
+    return (await this.#db).execute(
+      `INSERT INTO ${data.table}(${data.cols.create.join(", ")}) VALUES ${Array(
+        values.length,
+      )
+        .fill(`(${data.cols.create.map(() => "?").join(", ")})`)
+        .join(", ")}`,
+      values.flatMap((value) => data.cols.create.map((col) => value[col])),
+    );
+  }
+
+  /**
    * Does a `SELECT` query into the {@link Database}
    *
    * @author Justin Ryan Uy
-   * @param c Table entry class
+   * @template T Entry type
+   * @param param0 Table entry class
    * @param clause Query `WHERE` clause
    * @param bindValues Values to put in {@link clause}
    * @returns List of entries
    */
-  public async select<T>(
-    c: EntryClass<T>,
+  public async read<T>(
+    { data }: EntryClass<T>,
     clause: `WHERE ${string}`,
     bindValues?: unknown[],
   ): Promise<T[]> {
     return (await this.#db).select(
-      `SELECT ${c.data.columnString("read")} FROM ${c.data.table} ` + clause,
+      `SELECT ${data.cols.read.join(", ")} FROM ${data.table} ` + clause,
+      bindValues,
+    );
+  }
+
+  /**
+   * Does an `UPDATE` query into the {@link Database}
+   *
+   * @author Justin Ryan Uy
+   * @template T Entry type
+   * @param param0 Table entry class
+   * @param clause Query `WHERE` clause
+   * @param bindValues Values to put in {@link clause}
+   * @param value Value to `UPDATE`
+   * @returns Query result
+   */
+  public async update<T extends object>(
+    { data }: EntryClass<T>,
+    value: T,
+    clause: `WHERE ${string}`,
+    bindValues?: unknown[],
+  ): Promise<QueryResult> {
+    return (await this.#db).execute(
+      `UPDATE ${data.table} SET ${data.cols.update.map((col) => `${String(col)} = ?`).join(", ")} ` +
+        clause,
+      [...data.cols.update.map((col) => value[col]), ...(bindValues ?? [])],
+    );
+  }
+  /**
+   * Does a `DELETE` query into the {@link Database}
+   *
+   * @author Justin Ryan Uy
+   * @template T Entry type
+   * @param param0 Table entry class
+   * @param clause Query `WHERE` clause
+   * @param bindValues Values to put in {@link clause}
+   * @returns Query result
+   */
+  public async delete<T>(
+    { data }: EntryClass<T>,
+    clause: `WHERE ${string}`,
+    bindValues?: unknown[],
+  ): Promise<QueryResult> {
+    return (await this.#db).execute(
+      `DELETE FROM ${data.table} ` + clause,
       bindValues,
     );
   }

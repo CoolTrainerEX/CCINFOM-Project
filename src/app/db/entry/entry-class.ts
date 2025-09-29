@@ -7,5 +7,5 @@ import { EntryData } from "./entry-data";
  */
 export interface EntryClass<T = unknown> {
   new (...args: any[]): T;
-  data: EntryData;
+  data: EntryData<T>;
 }
