@@ -63,11 +63,12 @@ export class Db {
    */
   public async read<T>(
     { data }: EntryClass<T>,
-    clause: `WHERE ${string}`,
+    clause?: `WHERE ${string}`,
     bindValues?: unknown[],
   ): Promise<T[]> {
     return (await this.#db).select(
-      `SELECT ${data.cols.read.join(", ")} FROM ${data.table} ` + clause,
+      `SELECT ${data.cols.read.join(", ")} FROM ${data.table} ` +
+        (clause ?? ""),
       bindValues,
     );
   }
@@ -86,12 +87,12 @@ export class Db {
   public async update<T extends object>(
     { data }: EntryClass<T>,
     value: T,
-    clause: `WHERE ${string}`,
+    clause?: `WHERE ${string}`,
     bindValues?: unknown[],
   ): Promise<QueryResult> {
     return (await this.#db).execute(
       `UPDATE ${data.table} SET ${data.cols.update.map((col) => `${String(col)} = ?`).join(", ")} ` +
-        clause,
+        (clause ?? ""),
       [...data.cols.update.map((col) => value[col]), ...(bindValues ?? [])],
     );
   }
@@ -107,11 +108,11 @@ export class Db {
    */
   public async delete<T>(
     { data }: EntryClass<T>,
-    clause: `WHERE ${string}`,
+    clause?: `WHERE ${string}`,
     bindValues?: unknown[],
   ): Promise<QueryResult> {
     return (await this.#db).execute(
-      `DELETE FROM ${data.table} ` + clause,
+      `DELETE FROM ${data.table} ` + (clause ?? ""),
       bindValues,
     );
   }

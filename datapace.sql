@@ -83,39 +83,62 @@ CREATE TABLE IF NOT EXISTS subscriptions (
 
 DROP TRIGGER IF EXISTS leaderboards_update;
 
-DELIMITER //
-CREATE TRIGGER leaderboards_update
-AFTER INSERT ON runs
-FOR EACH ROW
-BEGIN
-    INSERT INTO leaderboards
-    SELECT NEW.user_id, 'DISTANCE', distance, NEW.date FROM routes
-    WHERE id = NEW.route_id
-    ON DUPLICATE KEY UPDATE value = value + distance;
-    INSERT INTO leaderboards
-    VALUES (NEW.user_id, 'CALORIES', NEW.calories, NEW.date)
-    ON DUPLICATE KEY UPDATE value = value + NEW.calories;
-    INSERT INTO leaderboards
-    VALUES (NEW.user_id, 'STEPS', NEW.steps, NEW.date)
-    ON DUPLICATE KEY UPDATE value = value + NEW.steps;
-END //
-DELIMITER ;
+DELIMITER / / CREATE TRIGGER leaderboards_update AFTER INSERT ON runs FOR EACH ROW BEGIN
+INSERT INTO
+  leaderboards
+SELECT
+  NEW.user_id,
+  'DISTANCE',
+  distance,
+  NEW.date
+FROM
+  routes
+WHERE
+  id = NEW.route_id ON DUPLICATE KEY
+UPDATE value = value + distance;
+
+INSERT INTO
+  leaderboards
+VALUES
+  (NEW.user_id, 'CALORIES', NEW.calories, NEW.date) ON DUPLICATE KEY
+UPDATE value = value + NEW.calories;
+
+INSERT INTO
+  leaderboards
+VALUES
+  (NEW.user_id, 'STEPS', NEW.steps, NEW.date) ON DUPLICATE KEY
+UPDATE value = value + NEW.steps;
+
+END / / DELIMITER;
+
 DROP TRIGGER IF EXISTS subscription_insert;
 
-DELIMITER //
-CREATE TRIGGER subscription_insert
-BEFORE INSERT ON subscriptions
-FOR EACH ROW
-BEGIN
-    DECLARE last_end DATETIME;
-    DECLARE duration_days INT;
-    SELECT duration_days INTO duration_days FROM subscription_details
-    WHERE plan = NEW.plan;
-    SELECT MAX(end_date) INTO last_end FROM subscriptions
-    WHERE user_id = NEW.user_id;
-    IF last_end IS NOT NULL AND last_end > NEW.start_date THEN
-        SET NEW.start_date = last_end;
-    END IF;
-    SET NEW.end_date = DATE_ADD(NEW.start_date, INTERVAL duration_days DAY);
-END //
-DELIMITER ;
+DELIMITER / / CREATE TRIGGER subscription_insert BEFORE INSERT ON subscriptions FOR EACH ROW BEGIN DECLARE last_end DATETIME;
+
+DECLARE duration_days INT;
+
+SELECT
+  duration_days INTO duration_days
+FROM
+  subscription_details
+WHERE
+  plan = NEW.plan;
+
+SELECT
+  MAX(end_date) INTO last_end
+FROM
+  subscriptions
+WHERE
+  user_id = NEW.user_id;
+
+IF last_end IS NOT NULL
+AND last_end > NEW.start_date THEN
+SET
+  NEW.start_date = last_end;
+
+END IF;
+
+SET
+  NEW.end_date = DATE_ADD (NEW.start_date, INTERVAL duration_days DAY);
+
+END / / DELIMITER;
