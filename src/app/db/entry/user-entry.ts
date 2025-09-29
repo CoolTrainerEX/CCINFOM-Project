@@ -1,4 +1,4 @@
-import { Column, EntryData, Table } from "./entry-data";
+import { Column, EntryData, Table } from "./entry";
 
 /**
  * `Database` entry for the `users` table

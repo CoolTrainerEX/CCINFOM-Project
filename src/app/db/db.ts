@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import Database, { QueryResult } from "@tauri-apps/plugin-sql";
-import { EntryClass } from "./entry/entry-class";
+import { EntryClass } from "./entry/entry";
 
 /**
  * `Database` service to interact with the backend {@link Database}
