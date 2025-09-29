@@ -1,4 +1,5 @@
 import { Component } from "@angular/core";
+import { Session } from "../session";
 
 @Component({
   selector: "app-login",
@@ -6,4 +7,8 @@ import { Component } from "@angular/core";
   templateUrl: "./login.html",
   styleUrl: "./login.css",
 })
-export class Login {}
+export class Login {
+  public constructor(private readonly session: Session) {
+    session.login("user", "password");
+  }
+}

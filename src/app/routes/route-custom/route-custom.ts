@@ -1,11 +1,9 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
 
 @Component({
-  selector: 'app-route-custom',
+  selector: "app-route-custom",
   imports: [],
-  templateUrl: './route-custom.html',
-  styleUrl: './route-custom.css'
+  templateUrl: "./route-custom.html",
+  styleUrl: "./route-custom.css",
 })
-export class RouteCustom {
-
-}
+export class RouteCustom {}

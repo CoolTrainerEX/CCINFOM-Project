@@ -5,8 +5,7 @@ import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 import { faBars, faUser } from "@fortawesome/free-solid-svg-icons";
 import { Tab } from "./tabs/tab";
 import { Session } from "./session";
-import { User } from "./db/result/user";
-import { Login } from "./login/login";
+import { UserEntry } from "./db/entry/user-entry";
 
 @Component({
   selector: "app-root",
@@ -17,13 +16,14 @@ import { Login } from "./login/login";
 export class AppComponent {
   public readonly faBars = faBars;
   public readonly faUser = faUser;
-  public user?: User;
+  public user?: UserEntry;
 
   /**
-   * List of tabs
+   * List of `tabs`
    *
    * @private
    * @author Justin Ryan Uy
+   * @see {@link Tab}
    */
   public readonly tabs: Tab[] = [
     { display: "Run", route: "run" },
@@ -31,13 +31,13 @@ export class AppComponent {
   ];
 
   /**
-   * Constructor to initialize the current user
+   * Constructor to initialize the current {@link user}
    *
    * @author Justin Ryan Uy
    * @param session Session service
    */
   public constructor(private readonly session: Session) {
-    session.getUser.subscribe((value) => (this.user = value));
+    session.user.subscribe((value) => (this.user = value));
   }
 
   // greetingMessage = "";
