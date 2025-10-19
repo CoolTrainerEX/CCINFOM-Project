@@ -1,12 +1,21 @@
-import { EntryClass } from "./entry-class";
+/**
+ * Interface enforcing entry constructors to contain static {@link EntryData}
+ *
+ * @author Justin Ryan Uy
+ */
+export interface EntryClass<T = unknown> {
+  new (): T;
+  data: EntryData<T>;
+}
 
 /**
  * Utility data for handling `Database` entries
  *
  * @author Justin Ryan Uy
+ * @template T Entry type
  * @see {@link EntryClass}
  */
-export interface EntryData {
+export interface EntryData<T = unknown> {
   /**
    * Table name
    *
@@ -27,31 +36,22 @@ export interface EntryData {
      *
      * @author Justin Ryan Uy
      */
-    create: string[];
+    create: (keyof T)[];
 
     /**
      * `SELECT`
      *
      * @author Justin Ryan Uy
      */
-    read: string[];
+    read: (keyof T)[];
 
     /**
      * `UPDATE`
      *
      * @author Justin Ryan Uy
      */
-    update: string[];
+    update: (keyof T)[];
   };
-
-  /**
-   * Gets a string of query columns
-   *
-   * @author Justin Ryan Uy
-   * @param query Query columns to get
-   * @returns String of query columns
-   */
-  columnString(query: keyof EntryData["cols"]): string;
 }
 
 /**
@@ -64,9 +64,6 @@ function initData(constructor: EntryClass) {
   constructor.data ??= {
     table: "",
     cols: { create: [], read: [], update: [] },
-    columnString(query) {
-      return this.cols[query].join(",");
-    },
   };
 }
 
@@ -94,12 +91,10 @@ export function Table(table: string) {
 export function Column(
   options: Partial<Record<keyof EntryData["cols"], true>>,
 ) {
-  return (target: EntryClass["prototype"], propertyKey: string) => {
-    const c = target.constructor as EntryClass;
-
-    initData(c);
+  return ({ constructor }: EntryClass["prototype"], propertyKey: string) => {
+    initData(constructor);
 
     for (const option of Object.keys(options) as (keyof EntryData["cols"])[])
-      if (options[option]) c.data.cols[option].push(propertyKey);
+      if (options[option]) constructor.data.cols[option].push(propertyKey);
   };
 }

@@ -39,7 +39,7 @@ export class Session {
    * @returns `boolean` value if `user` is found
    */
   public async login(name: string, password: string) {
-    const [user] = await this.db.select(
+    const [user] = await this.db.read(
       UserEntry,
       "WHERE name = ? AND password = ?",
       [name, password],
