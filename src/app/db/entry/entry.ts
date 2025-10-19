@@ -4,7 +4,7 @@
  * @author Justin Ryan Uy
  */
 export interface EntryClass<T = unknown> {
-  new (...args: any[]): T;
+  new (): T;
   data: EntryData<T>;
 }
 

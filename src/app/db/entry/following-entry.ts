@@ -1,4 +1,7 @@
+import { inject } from "@angular/core";
 import { Column, EntryData, Table } from "./entry";
+import { UserEntry } from "./user-entry";
+import { Db } from "../db";
 
 /**
  * `Database` entry for the `followings` table
@@ -9,11 +12,18 @@ import { Column, EntryData, Table } from "./entry";
 export class FollowingEntry {
   public static readonly data: EntryData;
 
-  @Column({ create: true, read: true }) public readonly user_id: number;
-  @Column({ create: true, read: true }) public readonly follow_id: number;
+  @Column({ create: true, read: true }) public readonly user_id!: number;
+  @Column({ create: true, read: true }) public readonly follow_id!: number;
 
-  public constructor(user_id: number, follow_id: number) {
-    this.user_id = user_id;
-    this.follow_id = follow_id;
+  public get user() {
+    return inject(Db)
+      .read(UserEntry, "WHERE id = ?", [this.user_id])
+      .then((value) => value[0]);
+  }
+
+  public get follow() {
+    return inject(Db)
+      .read(UserEntry, "WHERE id = ?", [this.follow_id])
+      .then((value) => value[0]);
   }
 }

@@ -1,4 +1,7 @@
+import { inject } from "@angular/core";
 import { Column, EntryData, Table } from "./entry";
+import { Db } from "../db";
+import { UserEntry } from "./user-entry";
 
 /**
  * `Database` entry for the `leaderboards` table
@@ -16,4 +19,10 @@ export class LeaderboardEntry {
     | "STEPS";
   @Column({ read: true }) public readonly value!: number;
   @Column({ read: true }) public readonly date!: Date;
+
+  public get user() {
+    return inject(Db)
+      .read(UserEntry, "WHERE id = ?", [this.user_id])
+      .then((value) => value[0]);
+  }
 }

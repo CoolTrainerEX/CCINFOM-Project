@@ -7,8 +7,8 @@ CREATE TABLE IF NOT EXISTS users (
   id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(32) NOT NULL,
   password VARCHAR(32) NOT NULL,
-  height FLOAT UNSIGNED NOT NULL,
-  weight FLOAT UNSIGNED NOT NULL,
+  height FLOAT NOT NULL,
+  weight FLOAT NOT NULL,
   UNIQUE (name)
 );
 
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS followings (
 CREATE TABLE IF NOT EXISTS leaderboards (
   user_id INT NOT NULL,
   metric ENUM ('DISTANCE', 'CALORIES', 'STEPS') NOT NULL,
-  value FLOAT UNSIGNED NOT NULL,
+  value FLOAT NOT NULL,
   date DATE NOT NULL DEFAULT (CURRENT_DATE),
   PRIMARY KEY (user_id, metric, date),
   FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS routes (
   id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
   name VARCHAR(32) NOT NULL,
-  distance FLOAT UNSIGNED NOT NULL,
+  distance FLOAT NOT NULL,
   FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 );
 
@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS runs (
   route_id INT NOT NULL,
   date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   duration_seconds INT NOT NULL,
-  calories FLOAT UNSIGNED NOT NULL,
+  calories FLOAT NOT NULL,
   steps INT UNSIGNED NOT NULL,
   avg_heart_rate TINYINT UNSIGNED NOT NULL,
   PRIMARY KEY (user_id, date),
@@ -72,7 +72,7 @@ VALUES
 CREATE TABLE IF NOT EXISTS subscriptions (
   user_id INT NOT NULL,
   plan ENUM ('MONTHLY', 'YEARLY') NOT NULL,
-  amount FLOAT UNSIGNED NOT NULL,
+  amount FLOAT NOT NULL,
   method ENUM ('CASH', 'CARD'),
   start_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   end_date DATETIME NOT NULL,
@@ -83,7 +83,9 @@ CREATE TABLE IF NOT EXISTS subscriptions (
 
 DROP TRIGGER IF EXISTS leaderboards_update;
 
-DELIMITER / / CREATE TRIGGER leaderboards_update AFTER INSERT ON runs FOR EACH ROW BEGIN
+DELIMITER //
+CREATE TRIGGER leaderboards_update AFTER INSERT ON runs FOR EACH ROW BEGIN
+
 INSERT INTO
   leaderboards
 SELECT
@@ -108,21 +110,15 @@ INSERT INTO
 VALUES
   (NEW.user_id, 'STEPS', NEW.steps, NEW.date) ON DUPLICATE KEY
 UPDATE value = value + NEW.steps;
-
-END / / DELIMITER;
+END //
+DELIMITER ;
 
 DROP TRIGGER IF EXISTS subscription_insert;
 
-DELIMITER / / CREATE TRIGGER subscription_insert BEFORE INSERT ON subscriptions FOR EACH ROW BEGIN DECLARE last_end DATETIME;
+DELIMITER //
+CREATE TRIGGER subscription_insert BEFORE INSERT ON subscriptions FOR EACH ROW BEGIN
 
-DECLARE duration_days INT;
-
-SELECT
-  duration_days INTO duration_days
-FROM
-  subscription_details
-WHERE
-  plan = NEW.plan;
+DECLARE last_end DATETIME;
 
 SELECT
   MAX(end_date) INTO last_end
@@ -139,6 +135,16 @@ SET
 END IF;
 
 SET
-  NEW.end_date = DATE_ADD (NEW.start_date, INTERVAL duration_days DAY);
-
-END / / DELIMITER;
+  NEW.end_date = DATE_ADD(
+    NEW.start_date,
+    INTERVAL(
+      SELECT
+        duration_days
+      FROM
+        subscription_details
+      WHERE
+        plan = NEW.plan
+    ) DAY
+  );
+END //
+DELIMITER ;

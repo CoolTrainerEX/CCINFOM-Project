@@ -1,4 +1,7 @@
+import { inject } from "@angular/core";
 import { Column, EntryData, Table } from "./entry";
+import { Db } from "../db";
+import { RouteEntry } from "./route-entry";
 
 /**
  * `Database` entry for the `locations` table
@@ -9,6 +12,14 @@ import { Column, EntryData, Table } from "./entry";
 export class LocationEntry {
   public static readonly data: EntryData;
 
-  @Column({read: true}) public readonly name: string;
-  @Column({read: true}) public readonly sequence: number;
+  @Column({ create: true, read: true }) public readonly route_id?: number;
+  @Column({ create: true, read: true, update: true })
+  public readonly name!: string;
+  @Column({ create: true, read: true }) public readonly sequence?: number;
+
+  public get route() {
+    return inject(Db)
+      .read(RouteEntry, "WHERE id = ?", [this.route_id])
+      .then((value) => value[0]);
+  }
 }

@@ -40,7 +40,7 @@ export class Db {
   public async create<T>(
     { data }: EntryClass<T>,
     values: T[],
-  ): Promise<QueryResult> {
+  ) {
     return (await this.#db).execute(
       `INSERT INTO ${data.table}(${data.cols.create.join(", ")}) VALUES ${Array(
         values.length,
@@ -67,8 +67,7 @@ export class Db {
     bindValues?: unknown[],
   ): Promise<T[]> {
     return (await this.#db).select(
-      `SELECT ${data.cols.read.join(", ")} FROM ${data.table} ` +
-        (clause ?? ""),
+      `SELECT ${data.cols.read.join(", ")} FROM ${data.table} ${clause ?? ""}`,
       bindValues,
     );
   }
@@ -89,11 +88,16 @@ export class Db {
     value: T,
     clause?: `WHERE ${string}`,
     bindValues?: unknown[],
-  ): Promise<QueryResult> {
+  ) {
+    const cols = data.cols.update.filter(
+      (col) => value[col] !== undefined && value[col] !== null,
+    );
+
+    if (cols.length === 0) throw new Error("No columns to update.");
+
     return (await this.#db).execute(
-      `UPDATE ${data.table} SET ${data.cols.update.map((col) => `${String(col)} = ?`).join(", ")} ` +
-        (clause ?? ""),
-      [...data.cols.update.map((col) => value[col]), ...(bindValues ?? [])],
+      `UPDATE ${data.table} SET ${cols.map((col) => `${String(col)} = ?`).join(", ")}  ${clause ?? ""}`,
+      [...cols.map((col) => value[col]), ...(bindValues ?? [])],
     );
   }
   /**
@@ -110,9 +114,9 @@ export class Db {
     { data }: EntryClass<T>,
     clause?: `WHERE ${string}`,
     bindValues?: unknown[],
-  ): Promise<QueryResult> {
+  ) {
     return (await this.#db).execute(
-      `DELETE FROM ${data.table} ` + (clause ?? ""),
+      `DELETE FROM ${data.table} ${clause ?? ""}`,
       bindValues,
     );
   }
