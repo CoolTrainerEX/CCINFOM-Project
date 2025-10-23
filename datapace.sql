@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS runs (
   user_id INT NOT NULL,
   route_id INT NOT NULL,
   date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  duration_seconds INT NOT NULL,
+  duration_seconds INT UNSIGNED NOT NULL,
   calories FLOAT NOT NULL,
   steps INT UNSIGNED NOT NULL,
   avg_heart_rate TINYINT UNSIGNED NOT NULL,
