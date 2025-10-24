@@ -60,6 +60,7 @@ CREATE TABLE IF NOT EXISTS runs (
 
 CREATE TABLE IF NOT EXISTS subscription_details (
   plan ENUM ('MONTHLY', 'YEARLY') NOT NULL PRIMARY KEY,
+  price FLOAT NOT NULL,
   duration_days INT UNSIGNED NOT NULL
 );
 
@@ -72,7 +73,6 @@ VALUES
 CREATE TABLE IF NOT EXISTS subscriptions (
   user_id INT NOT NULL,
   plan ENUM ('MONTHLY', 'YEARLY') NOT NULL,
-  amount FLOAT NOT NULL,
   method ENUM ('CASH', 'CARD'),
   start_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   end_date DATETIME NOT NULL,
