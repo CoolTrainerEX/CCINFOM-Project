@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS locations (
   route_id INT NOT NULL,
   name VARCHAR(32) NOT NULL,
   sequence INT UNSIGNED NOT NULL,
-  PRIMARY KEY (route_id, name, sequence),
+  PRIMARY KEY (route_id, sequence),
   FOREIGN KEY (route_id) REFERENCES routes (id) ON DELETE CASCADE
 );
 
@@ -67,8 +67,8 @@ CREATE TABLE IF NOT EXISTS subscription_details (
 INSERT INTO
   subscription_details
 VALUES
-  ('MONTHLY', 31),
-  ('YEARLY', 365);
+  ('MONTHLY', 31, 100),
+  ('YEARLY', 365, 1000);
 
 CREATE TABLE IF NOT EXISTS subscriptions (
   user_id INT NOT NULL,
