@@ -24,7 +24,7 @@ export class Db {
    *
    * @author Justin Ryan Uy
    */
-  public get getDb() {
+  public get db() {
     return this.#db;
   }
 
@@ -37,10 +37,7 @@ export class Db {
    * @param param0 Table entry class
    * @returns Query result
    */
-  public async create<T>(
-    { data }: EntryClass<T>,
-    values: T[],
-  ) {
+  public async create<T>({ data }: EntryClass<T>, values: T[]) {
     return (await this.#db).execute(
       `INSERT INTO ${data.table}(${data.cols.create.join(", ")}) VALUES ${Array(
         values.length,
@@ -89,9 +86,7 @@ export class Db {
     clause?: `WHERE ${string}`,
     bindValues?: unknown[],
   ) {
-    const cols = data.cols.update.filter(
-      (col) => value[col] !== undefined && value[col] !== null,
-    );
+    const cols = data.cols.update.filter((col) => value[col]);
 
     if (cols.length === 0) throw new Error("No columns to update.");
 
