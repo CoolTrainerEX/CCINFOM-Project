@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { BehaviorSubject, Observable } from "rxjs";
 import { Db } from "./db/db";
 import { UserEntry } from "./db/entry/user-entry";
+import { Router } from "@angular/router";
 
 /**
  * Service to hold session data
@@ -19,7 +20,10 @@ export class Session {
    */
   #user = new BehaviorSubject<UserEntry | undefined>(undefined);
 
-  public constructor(private readonly db: Db) {}
+  public constructor(
+    private readonly router: Router,
+    private readonly db: Db,
+  ) {}
 
   /**
    * Gets the active {@link user}
@@ -56,6 +60,7 @@ export class Session {
    */
   public logout() {
     this.#user.next(undefined);
+    this.router.navigate(["login"]);
   }
 
   /**

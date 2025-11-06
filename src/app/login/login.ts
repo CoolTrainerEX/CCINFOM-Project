@@ -29,7 +29,8 @@ export class Login {
     weight: new FormControl("", Validators.required),
   });
 
-  public tab = "login";
+  #tab = "login";
+  public error?: Error;
 
   public constructor(
     private readonly db: Db,
@@ -39,7 +40,7 @@ export class Login {
 
   public async login() {
     if (!this.loginForm.valid) {
-      console.log("Invalid fields");
+      this.error = new Error("Invalid fields");
       return;
     }
 
@@ -49,22 +50,30 @@ export class Login {
         this.loginForm.value.password!,
       ))
     ) {
-      console.log("Invalid username or password");
+      this.error = new Error("Invalid username or password");
       return;
     }
 
-    console.log("Form submitted and user logged in:", this.loginForm.value);
     this.router.navigate([""]);
   }
 
   public async register() {
     if (!this.registerForm.valid) {
-      console.log("Invalid fields");
+      this.error = new Error("Invalid fields");
       return;
     }
 
     await this.db.create(UserEntry, [this.registerForm.value as UserEntry]);
     this.loginForm.patchValue(this.registerForm.value);
     this.login();
+  }
+
+  public get tab(): string {
+    return this.#tab;
+  }
+
+  public set tab(v: string) {
+    this.#tab = v;
+    delete this.error;
   }
 }
