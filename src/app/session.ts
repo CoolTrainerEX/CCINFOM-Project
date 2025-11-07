@@ -43,11 +43,11 @@ export class Session {
    * @returns `boolean` value if `user` is found
    */
   public async login(name: string, password: string) {
-    const [user] = await this.db.read(
-      UserEntry,
-      "WHERE name = ? AND password = ?",
-      [name, password],
-    );
+    const [user] = await this.db.read({
+      entry: UserEntry,
+      clause: "WHERE name = ? AND password = ?",
+      bindValues: [name, password],
+    });
 
     if (user) this.#user.next(user);
     return !!user;

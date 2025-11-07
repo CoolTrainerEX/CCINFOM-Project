@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import Database from "@tauri-apps/plugin-sql";
 import { EntryClass } from "./entry/entry";
+import { Query } from "./query";
 
 /**
  * `Database` service to interact with the backend {@link Database}
@@ -58,11 +59,11 @@ export class Db {
    * @param bindValues Values to put in {@link clause}
    * @returns List of entries
    */
-  public async read<T>(
-    { data }: EntryClass<T>,
-    clause?: `WHERE ${string}`,
-    bindValues?: unknown[],
-  ): Promise<T[]> {
+  public async read<T>({
+    entry: { data },
+    clause,
+    bindValues,
+  }: Query<T>): Promise<T[]> {
     return (await this.#db).select(
       `SELECT ${data.cols.read.join(", ")} FROM ${data.table} ${clause ?? ""}`,
       bindValues,
@@ -81,10 +82,8 @@ export class Db {
    * @returns Query result
    */
   public async update<T extends object>(
-    { data }: EntryClass<T>,
+    { entry: { data }, clause, bindValues }: Query<T>,
     value: T,
-    clause?: `WHERE ${string}`,
-    bindValues?: unknown[],
   ) {
     const cols = data.cols.update.filter((col) => value[col]);
 
@@ -105,11 +104,7 @@ export class Db {
    * @param bindValues Values to put in {@link clause}
    * @returns Query result
    */
-  public async delete<T>(
-    { data }: EntryClass<T>,
-    clause?: `WHERE ${string}`,
-    bindValues?: unknown[],
-  ) {
+  public async delete<T>({ entry: { data }, clause, bindValues }: Query<T>) {
     return (await this.#db).execute(
       `DELETE FROM ${data.table} ${clause ?? ""}`,
       bindValues,
