@@ -16,7 +16,6 @@ export class SubscriptionEntry {
   @Column({ create: true, read: true }) public readonly plan!:
     | "MONTHLY"
     | "YEARLY";
-  @Column({ create: true, read: true }) public readonly amount!: number;
   @Column({ create: true, read: true }) public readonly method!:
     | "CASH"
     | "CARD";

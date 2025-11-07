@@ -17,11 +17,21 @@ import { UserEntry } from "../db/entry/user-entry";
   styleUrls: ["./login.css"],
 })
 export class Login {
+  /**
+   * Login form
+   *
+   * @author Ayesa Tullao
+   */
   public readonly loginForm = new FormGroup({
     name: new FormControl("", [Validators.required, Validators.email]),
     password: new FormControl("", Validators.required),
   });
 
+  /**
+   * Register form
+   *
+   * @author Justin Ryan Uy
+   */
   public readonly registerForm = new FormGroup({
     name: new FormControl("", [Validators.required, Validators.email]),
     password: new FormControl("", Validators.required),
@@ -38,6 +48,12 @@ export class Login {
     private readonly router: Router,
   ) {}
 
+  /**
+   * Logs the user in on form submit
+   *
+   * @author Ayesa Tullao
+   * @returns `null`
+   */
   public async login() {
     if (!this.loginForm.valid) {
       this.error = new Error("Invalid fields");
@@ -57,6 +73,12 @@ export class Login {
     this.router.navigate([""]);
   }
 
+  /**
+   * Registers the user account and logs in on form submit
+   *
+   * @author Justin Ryan Uy
+   * @returns `null
+   */
   public async register() {
     if (!this.registerForm.valid) {
       this.error = new Error("Invalid fields");

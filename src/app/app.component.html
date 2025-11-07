@@ -10,7 +10,7 @@
       >
         @for (tab of tabs; track $index) {
           <li>
-            <a [routerLink]="tab.route">{{ tab.display }}</a>
+            <a [routerLink]="tab">{{ tab | titlecase }}</a>
           </li>
         }
       </ul>
@@ -21,7 +21,7 @@
     <ul class="menu menu-horizontal px-1">
       @for (tab of tabs; track $index) {
         <li>
-          <a [routerLink]="tab.route">{{ tab.display }}</a>
+          <a [routerLink]="tab">{{ tab | titlecase }}</a>
         </li>
       }
     </ul>
