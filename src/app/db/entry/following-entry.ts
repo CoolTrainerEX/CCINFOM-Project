@@ -17,13 +17,21 @@ export class FollowingEntry {
 
   public get user() {
     return inject(Db)
-      .read(UserEntry, "WHERE id = ?", [this.user_id])
+      .read({
+        entry: UserEntry,
+        clause: "WHERE id = ?",
+        bindValues: [this.user_id],
+      })
       .then((value) => value[0]);
   }
 
   public get follow() {
     return inject(Db)
-      .read(UserEntry, "WHERE id = ?", [this.follow_id])
+      .read({
+        entry: UserEntry,
+        clause: "WHERE id = ?",
+        bindValues: [this.follow_id],
+      })
       .then((value) => value[0]);
   }
 }

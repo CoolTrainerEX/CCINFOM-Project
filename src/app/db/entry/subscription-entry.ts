@@ -24,7 +24,11 @@ export class SubscriptionEntry {
 
   public get user() {
     return inject(Db)
-      .read(UserEntry, "WHERE id = ?", [this.user_id])
+      .read({
+        entry: UserEntry,
+        clause: "WHERE id = ?",
+        bindValues: [this.user_id],
+      })
       .then((value) => value[0]);
   }
 }

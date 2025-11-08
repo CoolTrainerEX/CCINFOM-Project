@@ -24,13 +24,21 @@ export class RunEntry {
 
   public get user() {
     return inject(Db)
-      .read(UserEntry, "WHERE id = ?", [this.user_id])
+      .read({
+        entry: UserEntry,
+        clause: "WHERE id = ?",
+        bindValues: [this.user_id],
+      })
       .then((value) => value[0]);
   }
 
   public get route() {
     return inject(Db)
-      .read(RouteEntry, "WHERE id = ?", [this.route_id])
+      .read({
+        entry: RouteEntry,
+        clause: "WHERE id = ?",
+        bindValues: [this.route_id],
+      })
       .then((value) => value[0]);
   }
 }

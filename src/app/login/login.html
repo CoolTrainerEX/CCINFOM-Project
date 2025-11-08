@@ -2,79 +2,65 @@
   <div class="card bg-base-200 w-96 shadow-xl">
     <div class="card-body">
       @if (tab === "login") {
-      <h2 class="card-title text-center">Login</h2>
+      <h2 class="card-title">Login</h2>
       <form [formGroup]="loginForm" (submit)="login()" class="space-y-4">
-        <div>
-          <label class="label">
-            <span class="label-text">Email</span>
-          </label>
+        <label class="input validator w-full">
+          <fa-icon [icon]="faUser"></fa-icon>
           <input
-            type="email"
-            placeholder="name@example.com"
-            class="input input-bordered w-full"
+            type="text"
+            placeholder="Username"
             formControlName="name"
+            required
           />
-        </div>
-        <div>
-          <label class="label">
-            <span class="label-text">Password</span>
-          </label>
+        </label>
+        <label class="input validator w-full">
+          <fa-icon [icon]="faKey"></fa-icon>
           <input
             type="password"
-            placeholder="•••••••"
-            class="input input-bordered w-full"
+            placeholder="Password"
             formControlName="password"
+            required
           />
-        </div>
+        </label>
         <button type="submit" class="btn btn-primary w-full">Login</button>
       </form>
       } @else {
-      <h2 class="card-title text-center">Register</h2>
+      <h2 class="card-title">Register</h2>
       <form [formGroup]="registerForm" (submit)="register()" class="space-y-4">
-        <div>
-          <label class="label">
-            <span class="label-text">Email</span>
-          </label>
+        <label class="input validator w-full">
+          <fa-icon [icon]="faUser"></fa-icon>
           <input
-            type="email"
-            placeholder="name@example.com"
-            class="input input-bordered w-full"
+            type="text"
+            placeholder="Username"
             formControlName="name"
+            required
           />
-        </div>
-        <div>
-          <label class="label">
-            <span class="label-text">Password</span>
-          </label>
+        </label>
+        <label class="input validator w-full">
+          <fa-icon [icon]="faKey"></fa-icon>
           <input
             type="password"
-            placeholder="•••••••"
-            class="input input-bordered w-full"
+            placeholder="Password"
             formControlName="password"
+            required
           />
-        </div>
-        <div>
-          <label class="label">
-            <span class="label-text">Height (m)</span>
-          </label>
-          <input
-            type="number"
-            placeholder="0"
-            class="input input-bordered w-full"
-            formControlName="height"
-          />
-        </div>
-        <div>
-          <label class="label">
-            <span class="label-text">Weight (kg)</span>
-          </label>
-          <input
-            type="number"
-            placeholder="0"
-            class="input input-bordered w-full"
-            formControlName="weight"
-          />
-        </div>
+        </label>
+        <input
+          type="number"
+          class="input validator w-full"
+          placeholder="Height"
+          formControlName="height"
+          required
+          min="0"
+        />
+        <input
+          type="number"
+          class="input validator w-full"
+          placeholder="Weight"
+          formControlName="weight"
+          required
+          min="0"
+        />
         <button type="submit" class="btn btn-primary w-full">Register</button>
       </form>
       } @if (error) {

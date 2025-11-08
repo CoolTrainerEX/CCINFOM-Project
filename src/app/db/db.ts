@@ -34,8 +34,8 @@ export class Db {
    *
    * @author Justin Ryan Uy
    * @template T Entry type
-   * @param values Values to `INSERT`
    * @param param0 Table entry class
+   * @param values Values to `INSERT`
    * @returns Query result
    */
   public async create<T>({ data }: EntryClass<T>, values: T[]) {
@@ -54,9 +54,7 @@ export class Db {
    *
    * @author Justin Ryan Uy
    * @template T Entry type
-   * @param param0 Table entry class
-   * @param clause Query `WHERE` clause
-   * @param bindValues Values to put in {@link clause}
+   * @param param0 Query
    * @returns List of entries
    */
   public async read<T>({
@@ -75,9 +73,7 @@ export class Db {
    *
    * @author Justin Ryan Uy
    * @template T Entry type
-   * @param param0 Table entry class
-   * @param clause Query `WHERE` clause
-   * @param bindValues Values to put in {@link clause}
+   * @param param0 Query
    * @param value Value to `UPDATE`
    * @returns Query result
    */
@@ -94,14 +90,13 @@ export class Db {
       [...cols.map((col) => value[col]), ...(bindValues ?? [])],
     );
   }
+
   /**
    * Does a `DELETE` query into the {@link Database}
    *
    * @author Justin Ryan Uy
    * @template T Entry type
-   * @param param0 Table entry class
-   * @param clause Query `WHERE` clause
-   * @param bindValues Values to put in {@link clause}
+   * @param param0 Query
    * @returns Query result
    */
   public async delete<T>({ entry: { data }, clause, bindValues }: Query<T>) {

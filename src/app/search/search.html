@@ -1,11 +1,13 @@
-<label class="input">
-  <fa-icon [icon]="faMagnifyingGlass"></fa-icon>
-  <input
-    type="search"
-    class="grow"
-    placeholder="Search"
-    [formControl]="search"
-  />
-  <kbd class="kbd kbd-sm">⌘</kbd>
-  <kbd class="kbd kbd-sm">K</kbd>
-</label>
+<form [formGroup]="searchForm" (submit)="search()">
+  <label class="input">
+    <input
+      type="search"
+      placeholder="Search"
+      formControlName="search"
+      required
+    />
+    <button type="submit">
+      <fa-icon [icon]="faMagnifyingGlass"></fa-icon>
+    </button>
+  </label>
+</form>

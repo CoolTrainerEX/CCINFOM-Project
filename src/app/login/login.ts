@@ -9,38 +9,31 @@ import { Router } from "@angular/router";
 import { Session } from "../session";
 import { Db } from "../db/db";
 import { UserEntry } from "../db/entry/user-entry";
+import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
+import { faKey, faUser } from "@fortawesome/free-solid-svg-icons";
 
 @Component({
   selector: "app-login",
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, FontAwesomeModule],
   templateUrl: "./login.html",
   styleUrls: ["./login.css"],
 })
 export class Login {
-  /**
-   * Login form
-   *
-   * @author Ayesa Tullao
-   */
-  public readonly loginForm = new FormGroup({
-    name: new FormControl("", [Validators.required, Validators.email]),
-    password: new FormControl("", Validators.required),
-  });
-
-  /**
-   * Register form
-   *
-   * @author Justin Ryan Uy
-   */
-  public readonly registerForm = new FormGroup({
-    name: new FormControl("", [Validators.required, Validators.email]),
-    password: new FormControl("", Validators.required),
-    height: new FormControl("", Validators.required),
-    weight: new FormControl("", Validators.required),
-  });
-
+  public readonly faUser = faUser;
+  public readonly faKey = faKey;
   #tab = "login";
   public error?: Error;
+  public readonly loginForm = new FormGroup({
+    name: new FormControl("", [Validators.email, Validators.required]),
+    password: new FormControl("", Validators.required),
+  });
+
+  public readonly registerForm = new FormGroup({
+    name: new FormControl("", [Validators.email, Validators.required]),
+    password: new FormControl("", Validators.required),
+    height: new FormControl("", [Validators.required, Validators.min(0)]),
+    weight: new FormControl("", [Validators.required, Validators.min(0)]),
+  });
 
   public constructor(
     private readonly db: Db,
@@ -55,7 +48,7 @@ export class Login {
    * @returns `null`
    */
   public async login() {
-    if (!this.loginForm.valid) {
+    if (this.loginForm.invalid) {
       this.error = new Error("Invalid fields");
       return;
     }
@@ -80,7 +73,7 @@ export class Login {
    * @returns `null
    */
   public async register() {
-    if (!this.registerForm.valid) {
+    if (this.registerForm.invalid) {
       this.error = new Error("Invalid fields");
       return;
     }

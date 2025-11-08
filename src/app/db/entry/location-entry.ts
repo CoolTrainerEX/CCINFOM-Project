@@ -19,7 +19,11 @@ export class LocationEntry {
 
   public get route() {
     return inject(Db)
-      .read(RouteEntry, "WHERE id = ?", [this.route_id])
+      .read({
+        entry: RouteEntry,
+        clause: "WHERE id = ?",
+        bindValues: [this.route_id],
+      })
       .then((value) => value[0]);
   }
 }
