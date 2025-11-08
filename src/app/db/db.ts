@@ -39,6 +39,8 @@ export class Db {
    * @returns Query result
    */
   public async create<T>({ data }: EntryClass<T>, values: T[]) {
+    if (!data.cols.create.length) throw new Error("No columns to create.");
+
     return (await this.#db).execute(
       `INSERT INTO ${data.table}(${data.cols.create.join(", ")}) VALUES ${Array(
         values.length,
@@ -62,6 +64,8 @@ export class Db {
     clause,
     bindValues,
   }: Query<T>): Promise<T[]> {
+    if (!data.cols.read.length) throw new Error("No columns to read.");
+
     return (await this.#db).select(
       `SELECT ${data.cols.read.join(", ")} FROM ${data.table} ${clause ?? ""}`,
       bindValues,
@@ -83,7 +87,7 @@ export class Db {
   ) {
     const cols = data.cols.update.filter((col) => value[col]);
 
-    if (cols.length === 0) throw new Error("No columns to update.");
+    if (!cols.length) throw new Error("No columns to update.");
 
     return (await this.#db).execute(
       `UPDATE ${data.table} SET ${cols.map((col) => `${String(col)} = ?`).join(", ")}  ${clause ?? ""}`,

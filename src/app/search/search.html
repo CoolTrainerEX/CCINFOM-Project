@@ -1,13 +1,10 @@
-<form [formGroup]="searchForm" (submit)="search()">
-  <label class="input">
-    <input
-      type="search"
-      placeholder="Search"
-      formControlName="search"
-      required
-    />
-    <button type="submit">
-      <fa-icon [icon]="faMagnifyingGlass"></fa-icon>
-    </button>
-  </label>
-</form>
+<label class="input input-primary">
+  <fa-icon [icon]="faMagnifyingGlass"></fa-icon>
+  <input
+    type="search"
+    placeholder="Search"
+    [formControl]="searchInput"
+    (input)="search()"
+    required
+  />
+</label>
