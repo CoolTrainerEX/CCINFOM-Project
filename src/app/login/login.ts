@@ -22,14 +22,14 @@ export class Login {
   public readonly faUser = faUser;
   public readonly faKey = faKey;
   #tab = "login";
-  public error?: Error;
+  public isNotFound = false;
   public readonly loginForm = new FormGroup({
-    name: new FormControl("", [Validators.email, Validators.required]),
+    name: new FormControl("", Validators.required),
     password: new FormControl("", Validators.required),
   });
 
   public readonly registerForm = new FormGroup({
-    name: new FormControl("", [Validators.email, Validators.required]),
+    name: new FormControl("", Validators.required),
     password: new FormControl("", Validators.required),
     height: new FormControl("", [Validators.required, Validators.min(0)]),
     weight: new FormControl("", [Validators.required, Validators.min(0)]),
@@ -48,10 +48,7 @@ export class Login {
    * @returns `null`
    */
   public async login() {
-    if (this.loginForm.invalid) {
-      this.error = new Error("Invalid fields");
-      return;
-    }
+    if (this.loginForm.invalid) return;
 
     if (
       !(await this.session.login(
@@ -59,7 +56,7 @@ export class Login {
         this.loginForm.value.password!,
       ))
     ) {
-      this.error = new Error("Invalid username or password");
+      this.isNotFound = true;
       return;
     }
 
@@ -73,10 +70,7 @@ export class Login {
    * @returns `null
    */
   public async register() {
-    if (this.registerForm.invalid) {
-      this.error = new Error("Invalid fields");
-      return;
-    }
+    if (this.registerForm.invalid) return;
 
     await this.db.create(UserEntry, [this.registerForm.value as UserEntry]);
     this.loginForm.patchValue(this.registerForm.value);
@@ -89,6 +83,6 @@ export class Login {
 
   public set tab(v: string) {
     this.#tab = v;
-    delete this.error;
+    this.isNotFound = false;
   }
 }
