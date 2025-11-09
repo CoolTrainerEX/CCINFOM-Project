@@ -22,7 +22,7 @@ export class Login {
   public readonly faUser = faUser;
   public readonly faKey = faKey;
   #tab = "login";
-  public isNotFound = false;
+  public error?: Error;
   public readonly loginForm = new FormGroup({
     name: new FormControl("", Validators.required),
     password: new FormControl("", Validators.required),
@@ -56,7 +56,7 @@ export class Login {
         this.loginForm.value.password!,
       ))
     ) {
-      this.isNotFound = true;
+      this.error = new Error("Invalid username or password.");
       return;
     }
 
@@ -72,7 +72,12 @@ export class Login {
   public async register() {
     if (this.registerForm.invalid) return;
 
-    await this.db.create(UserEntry, [this.registerForm.value as UserEntry]);
+    try {
+      await this.db.create(UserEntry, [this.registerForm.value as UserEntry]);
+    } catch (error) {
+      this.error = new Error("Username already exists.");
+    }
+
     this.loginForm.patchValue(this.registerForm.value);
     this.login();
   }
@@ -83,6 +88,6 @@ export class Login {
 
   public set tab(v: string) {
     this.#tab = v;
-    this.isNotFound = false;
+    delete this.error;
   }
 }

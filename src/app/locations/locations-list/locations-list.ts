@@ -1,4 +1,5 @@
-import { Component } from "@angular/core";
+import { Component, Input } from "@angular/core";
+import { LocationEntry } from "../../db/entry/location-entry";
 
 @Component({
   selector: "app-locations-list",
@@ -6,4 +7,6 @@ import { Component } from "@angular/core";
   templateUrl: "./locations-list.html",
   styleUrl: "./locations-list.css",
 })
-export class LocationsList {}
+export class LocationsList {
+  @Input({ required: true }) public list!: LocationEntry[];
+}

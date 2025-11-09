@@ -63,9 +63,9 @@
         />
         <button type="submit" class="btn btn-primary w-full">Register</button>
       </form>
-      } @if (isNotFound) {
+      } @if (error) {
       <div role="alert" class="alert alert-error">
-        <span>Invalid username or password</span>
+        <span>{{ error.message }}</span>
       </div>
       }
       <div class="card-actions mt-4 justify-end">
