@@ -9,4 +9,7 @@ import { LocationEntry } from "../../db/entry/location-entry";
 })
 export class LocationsList {
   @Input({ required: true }) public list!: LocationEntry[];
+  a() {
+    console.log(this.list[0].route);
+  }
 }

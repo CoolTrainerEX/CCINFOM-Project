@@ -59,17 +59,17 @@ export class Db {
    * @param param0 Query
    * @returns List of entries
    */
-  public async read<T>({
-    entry: { data },
-    clause,
-    bindValues,
-  }: Query<T>): Promise<T[]> {
-    if (!data.cols.read.length) throw new Error("No columns to read.");
+  public async read<T>({ entry, clause, bindValues }: Query<T>): Promise<T[]> {
+    if (!entry.data.cols.read.length) throw new Error("No columns to read.");
 
-    return (await this.#db).select(
-      `SELECT ${data.cols.read.join(", ")} FROM ${data.table} ${clause ?? ""}`,
-      bindValues,
-    );
+    return (
+      (await (
+        await this.#db
+      ).select(
+        `SELECT ${entry.data.cols.read.join(", ")} FROM ${entry.data.table} ${clause ?? ""}`,
+        bindValues,
+      )) as unknown[]
+    ).map((value) => Object.assign(new entry() as object, value) as T);
   }
 
   /**
