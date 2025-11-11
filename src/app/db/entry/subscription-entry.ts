@@ -19,8 +19,8 @@ export class SubscriptionEntry {
   @Column({ create: true, read: true }) public readonly method!:
     | "CASH"
     | "CARD";
-  @Column({ create: true, read: true }) public readonly start_date!: Date;
-  @Column({ create: true, read: true }) public readonly end_date!: Date;
+  @Column({ read: true }) public readonly start_date?: Date;
+  @Column({ read: true }) public readonly end_date?: Date;
 
   /**
    * Gets the {@link UserEntry} of {@link user_id}

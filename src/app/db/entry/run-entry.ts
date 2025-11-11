@@ -15,7 +15,7 @@ export class RunEntry {
 
   @Column({ create: true, read: true }) public readonly user_id!: number;
   @Column({ create: true, read: true }) public readonly route_id!: number;
-  @Column({ create: true, read: true }) public readonly date!: Date;
+  @Column({ read: true }) public readonly date?: Date;
   @Column({ create: true, read: true })
   public readonly duration_seconds!: number;
   @Column({ create: true, read: true }) public readonly calories!: number;
