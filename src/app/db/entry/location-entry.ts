@@ -1,5 +1,4 @@
-import { Column, EntryData, Table } from "./entry";
-import { Db } from "../db";
+import { Column, EntryData, Join, Table } from "./entry";
 import { RouteEntry } from "./route-entry";
 
 /**
@@ -16,19 +15,5 @@ export class LocationEntry {
   public readonly name!: string;
   @Column({ create: true, read: true }) public readonly sequence?: number;
 
-  /**
-   * Gets the {@link RouteEntry} of {@link route_id}
-   *
-   * @param db {@link Db} to query
-   * @returns Route
-   */
-  public async getRoute(db: Db) {
-    return (
-      await db.read({
-        entry: RouteEntry,
-        clause: "WHERE id = ?",
-        bindValues: [this.route_id],
-      })
-    )[0];
-  }
+  @Join(RouteEntry, "route_id", "id") public readonly route?: RouteEntry;
 }

@@ -30,7 +30,12 @@ export interface EntryData<T extends object = object> {
    * @author Justin Ryan Uy
    * @see {@link Join}
    */
-  join: [keyof T, keyof object][];
+  join: {
+    entry: EntryClass<any>;
+    alias: keyof T;
+    foreign_key: keyof T;
+    primary_key: keyof any;
+  }[];
 
   /**
    * Column names to put in queries
@@ -68,7 +73,7 @@ export interface EntryData<T extends object = object> {
  * @author Justin Ryan Uy
  * @param constructor Constructor class to initialize
  */
-function initData<T extends object>(constructor: EntryClass<T>) {
+function initData(constructor: EntryClass<any>) {
   constructor.data ??= {
     table: "",
     join: [],
@@ -100,7 +105,7 @@ export function Table(table: string) {
 export function Column<T extends object>(
   options: Partial<Record<keyof EntryData["cols"], true>>,
 ) {
-  return ({ constructor }: object, propertyKey: keyof T) => {
+  return ({ constructor }: T, propertyKey: keyof T) => {
     const c = constructor as EntryClass<T>;
 
     initData(c);
@@ -110,16 +115,21 @@ export function Column<T extends object>(
   };
 }
 
-// export function Join<F, P>(
-//   { data }: EntryClass<P>,
-//   [foreign, primary]: [keyof F, keyof P],
-// ) {
-//   return ({ constructor }: EntryClass["prototype"], propertyKey: string) => {
-//     initData(constructor);
+export function Join<T extends object, F extends object>(
+  entry: EntryClass<F>,
+  foreign_key: keyof T,
+  primary_key: keyof F,
+) {
+  return ({ constructor }: T, propertyKey: keyof T) => {
+    const c = constructor as EntryClass<T>;
 
-//     constructor.data.
+    initData(c);
 
-//     for (const option of Object.keys(options) as (keyof EntryData["cols"])[])
-//       if (options[option]) constructor.data.cols[option].push(propertyKey);
-//   };
-// }
+    c.data.join.push({
+      entry: entry,
+      alias: propertyKey,
+      foreign_key: foreign_key,
+      primary_key: primary_key,
+    });
+  };
+}

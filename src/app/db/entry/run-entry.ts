@@ -1,5 +1,4 @@
-import { Column, EntryData, Table } from "./entry";
-import { Db } from "../db";
+import { Column, EntryData, Join, Table } from "./entry";
 import { UserEntry } from "./user-entry";
 import { RouteEntry } from "./route-entry";
 
@@ -21,35 +20,6 @@ export class RunEntry {
   @Column({ create: true, read: true }) public readonly steps!: number;
   @Column({ create: true, read: true }) public readonly avg_heart_rate!: number;
 
-  /**
-   * Gets the {@link UserEntry} of {@link user_id}
-   *
-   * @param db {@link Db} to query
-   * @returns User
-   */
-  public async getUser(db: Db) {
-    return (
-      await db.read({
-        entry: UserEntry,
-        clause: "WHERE id = ?",
-        bindValues: [this.user_id],
-      })
-    )[0];
-  }
-
-  /**
-   * Gets the {@link RouteEntry} of {@link route_id}
-   *
-   * @param db {@link Db} to query
-   * @returns Route
-   */
-  public async getRoute(db: Db) {
-    return (
-      await db.read({
-        entry: RouteEntry,
-        clause: "WHERE id = ?",
-        bindValues: [this.route_id],
-      })
-    )[0];
-  }
+  @Join(UserEntry, "user_id", "id") public readonly user?: UserEntry;
+  @Join(RouteEntry, "route_id", "id") public readonly route?: UserEntry;
 }
