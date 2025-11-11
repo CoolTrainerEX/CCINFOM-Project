@@ -20,6 +20,12 @@ export class LeaderboardEntry {
   @Column({ read: true }) public readonly value!: number;
   @Column({ read: true }) public readonly date!: Date;
 
+  /**
+   * Gets the {@link UserEntry} of {@link user_id}
+   *
+   * @param db {@link Db} to query
+   * @returns User
+   */
   public async getUser(db: Db) {
     return (
       await db.read({

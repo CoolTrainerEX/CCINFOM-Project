@@ -22,6 +22,12 @@ export class RunEntry {
   @Column({ create: true, read: true }) public readonly steps!: number;
   @Column({ create: true, read: true }) public readonly avg_heart_rate!: number;
 
+  /**
+   * Gets the {@link UserEntry} of {@link user_id}
+   *
+   * @param db {@link Db} to query
+   * @returns User
+   */
   public async getUser(db: Db) {
     return (
       await db.read({
@@ -32,6 +38,12 @@ export class RunEntry {
     )[0];
   }
 
+  /**
+   * Gets the {@link RouteEntry} of {@link route_id}
+   *
+   * @param db {@link Db} to query
+   * @returns Route
+   */
   public async getRoute(db: Db) {
     return (
       await db.read({

@@ -1,4 +1,8 @@
 <ul class="list bg-base-100 rounded-box shadow-md">
+  <li class="p-4 pb-2 text-xs tracking-wide opacity-60">
+    <ng-content></ng-content>
+  </li>
+
   @for (location of list; track location.route_id + "-" + location.sequence) {
   <li class="list-row">
     <div class="text-xl font-thin tabular-nums opacity-30">
@@ -8,4 +12,3 @@
   </li>
   }
 </ul>
-<button (click)="a()">a</button>

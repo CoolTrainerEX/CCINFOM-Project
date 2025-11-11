@@ -17,6 +17,12 @@ export class LocationEntry {
   public readonly name!: string;
   @Column({ create: true, read: true }) public readonly sequence?: number;
 
+  /**
+   * Gets the {@link RouteEntry} of {@link route_id}
+   *
+   * @param db {@link Db} to query
+   * @returns Route
+   */
   public async getRoute(db: Db) {
     return (
       await db.read({

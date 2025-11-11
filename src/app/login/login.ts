@@ -23,6 +23,7 @@ export class Login {
   public readonly faKey = faKey;
   #tab = "login";
   public error?: Error;
+
   public readonly loginForm = new FormGroup({
     name: new FormControl("", Validators.required),
     password: new FormControl("", Validators.required),
@@ -67,7 +68,7 @@ export class Login {
    * Registers the user account and logs in on form submit
    *
    * @author Justin Ryan Uy
-   * @returns `null
+   * @returns `null`
    */
   public async register() {
     if (this.registerForm.invalid) return;

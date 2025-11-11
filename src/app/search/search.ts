@@ -16,9 +16,21 @@ export type SearchQuery<T = unknown> = Omit<Query<T>, "clause"> & {
   styleUrl: "./search.css",
 })
 export class Search<T> implements OnInit {
-  public readonly faMagnifyingGlass = faMagnifyingGlass;
+  /**
+   * Query to insert search into
+   *
+   * @author Justin Ryan Uy
+   */
   @Input({ required: true }) public query!: SearchQuery<T>;
+
+  /**
+   * Search results
+   *
+   * @author Justin Ryan Uy
+   */
   public readonly searchResultEvent = output<T[]>();
+
+  public readonly faMagnifyingGlass = faMagnifyingGlass;
   public readonly searchInput = new FormControl("", Validators.required);
 
   public constructor(private readonly db: Db) {}
@@ -27,6 +39,12 @@ export class Search<T> implements OnInit {
     this.query.bindValues?.push("");
   }
 
+  /**
+   * Runs a search query to the {@link Db}
+   *
+   * @author Justin Ryan Uy
+   * @returns `null`
+   */
   public async search() {
     if (this.searchInput.invalid) return;
 

@@ -1,0 +1,21 @@
+<ul class="list bg-base-100 rounded-box shadow-md">
+  <li class="p-4 pb-2 text-xs tracking-wide opacity-60">
+    <ng-content></ng-content>
+  </li>
+
+  @for (run of list; track run.user_id + "-" + run.date) {
+  <a [routerLink]="['route', run.route_id]">
+    <li class="list-row">
+      <div>
+        <div>Dio Lupa</div>
+        <div class="text-xs font-semibold uppercase opacity-60">
+          {{ run.date | date:"short" }}
+        </div>
+      </div>
+      <div>
+        <span></span>
+      </div>
+    </li>
+  </a>
+  }
+</ul>

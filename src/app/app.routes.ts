@@ -30,12 +30,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
-    path: "users/:id",
+    path: "user/:id",
     component: User,
     canActivate: [authGuard],
   },
   {
-    path: "routes/:id",
+    path: "route/:id",
     component: Route,
     canActivate: [authGuard],
   },

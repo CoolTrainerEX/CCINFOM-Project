@@ -8,8 +8,10 @@ import { LocationEntry } from "../../db/entry/location-entry";
   styleUrl: "./locations-list.css",
 })
 export class LocationsList {
+  /**
+   * List to display
+   *
+   * @author Justin Ryan Uy
+   */
   @Input({ required: true }) public list!: LocationEntry[];
-  a() {
-    console.log(this.list[0].route);
-  }
 }
