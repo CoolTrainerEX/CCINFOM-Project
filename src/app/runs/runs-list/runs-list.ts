@@ -6,12 +6,14 @@ import {
   faBolt,
   faClock,
   faHeart,
+  faPersonRunning,
   faShoePrints,
 } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 
 @Component({
   selector: "app-runs-list",
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, FontAwesomeModule],
   templateUrl: "./runs-list.html",
   styleUrl: "./runs-list.css",
 })
@@ -23,6 +25,7 @@ export class RunsList {
    */
   @Input({ required: true }) public list!: RunEntry[];
 
+  public readonly faPersonRunning = faPersonRunning;
   public readonly faClock = faClock;
   public readonly faBolt = faBolt;
   public readonly faShoePrints = faShoePrints;

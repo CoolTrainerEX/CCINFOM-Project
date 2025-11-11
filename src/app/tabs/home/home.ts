@@ -3,6 +3,7 @@ import { Stats } from "../../stats/stats";
 import { RunsList } from "../../runs/runs-list/runs-list";
 import { Db } from "../../db/db";
 import { RunEntry } from "../../db/entry/run-entry";
+import { Session } from "../../session";
 
 @Component({
   selector: "app-home",
@@ -11,9 +12,18 @@ import { RunEntry } from "../../db/entry/run-entry";
   styleUrl: "./home.css",
 })
 export class Home {
-  public list!: RunEntry[];
+  public runsList!: RunEntry[];
 
-  constructor(private readonly db: Db) {
-    db.read({ entry: RunEntry }).then((value) => (this.list = value));
+  constructor(
+    private readonly db: Db,
+    private readonly session: Session,
+  ) {
+    session.user.subscribe((value) => {
+      db.read({
+        entry: RunEntry,
+        clause: "WHERE user_id = ?",
+        bindValues: [value!.id],
+      }).then((value) => (this.runsList = value));
+    });
   }
 }
