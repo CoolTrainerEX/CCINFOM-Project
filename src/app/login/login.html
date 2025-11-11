@@ -1,7 +1,7 @@
 <div class="fixed inset-0 flex items-center justify-center">
   <div class="card bg-base-200 w-96 shadow-xl">
     <div class="card-body">
-      @if (tab === "login") {
+      @switch (tab) { @case ("login") {
       <h2 class="card-title">Login</h2>
       <form [formGroup]="loginForm" (submit)="login()" class="space-y-4">
         <label class="input validator w-full">
@@ -24,7 +24,8 @@
         </label>
         <button type="submit" class="btn btn-primary w-full">Login</button>
       </form>
-      } @else {
+
+      } @case ("register") {
       <h2 class="card-title">Register</h2>
       <form [formGroup]="registerForm" (submit)="register()" class="space-y-4">
         <label class="input validator w-full">
@@ -63,7 +64,7 @@
         />
         <button type="submit" class="btn btn-primary w-full">Register</button>
       </form>
-      } @if (error) {
+      } } @if (error) {
       <div role="alert" class="alert alert-error">
         <span>{{ error.message }}</span>
       </div>

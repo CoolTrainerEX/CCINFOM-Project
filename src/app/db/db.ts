@@ -81,7 +81,7 @@ export class Db {
    * @param value Value to `UPDATE`
    * @returns Query result
    */
-  public async update<T extends object>(
+  public async update<T>(
     { entry: { data }, clause, bindValues }: Query<T>,
     value: T,
   ) {
@@ -99,11 +99,10 @@ export class Db {
    * Does a `DELETE` query into the {@link Database}
    *
    * @author Justin Ryan Uy
-   * @template T Entry type
    * @param param0 Query
    * @returns Query result
    */
-  public async delete<T>({ entry: { data }, clause, bindValues }: Query<T>) {
+  public async delete({ entry: { data }, clause, bindValues }: Query) {
     return (await this.#db).execute(
       `DELETE FROM ${data.table} ${clause ?? ""}`,
       bindValues,

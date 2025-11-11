@@ -57,6 +57,7 @@ export class Login {
         this.loginForm.value.password!,
       ))
     ) {
+      this.loginForm.setErrors({ notFound: true });
       this.error = new Error("Invalid username or password.");
       return;
     }
@@ -76,7 +77,9 @@ export class Login {
     try {
       await this.db.create(UserEntry, [this.registerForm.value as UserEntry]);
     } catch (error) {
+      this.registerForm.controls.name.setErrors({ nameExists: true });
       this.error = new Error("Username already exists.");
+      return;
     }
 
     this.loginForm.patchValue(this.registerForm.value);
