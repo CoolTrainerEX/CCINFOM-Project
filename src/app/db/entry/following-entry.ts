@@ -1,4 +1,3 @@
-import { inject } from "@angular/core";
 import { Column, EntryData, Table } from "./entry";
 import { UserEntry } from "./user-entry";
 import { Db } from "../db";
