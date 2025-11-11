@@ -1,4 +1,6 @@
+import { Db } from "../db";
 import { Column, EntryData, Table } from "./entry";
+import { UserEntry } from "./user-entry";
 
 /**
  * `Database` entry for the `routes` table
@@ -15,4 +17,20 @@ export class RouteEntry {
   public readonly name?: string;
   @Column({ create: true, read: true, update: true })
   public readonly distance?: number;
+
+  /**
+   * Gets the {@link UserEntry} of {@link user_id}
+   *
+   * @param db {@link Db} to query
+   * @returns User
+   */
+  public async getUser(db: Db) {
+    return (
+      await db.read({
+        entry: UserEntry,
+        clause: "WHERE id = ?",
+        bindValues: [this.user_id],
+      })
+    )[0];
+  }
 }

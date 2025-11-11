@@ -1,1 +1,19 @@
-<p>users-list works!</p>
+<ul class="list bg-base-100 rounded-box shadow-md">
+  <li class="p-4 pb-2 text-xs tracking-wide opacity-60">
+    <ng-content></ng-content>
+  </li>
+  @for (user of list; track user.id) {
+  <a [routerLink]="['user', user.id]">
+    <li class="list-row">
+      <div><fa-icon [icon]="faUser"></fa-icon></div>
+      <div>{{ user.name }}</div>
+      <span>
+        <fa-icon [icon]="faRulerVertical"></fa-icon> {{ user.height }}
+      </span>
+      <span>
+        <fa-icon [icon]="faWeightHanging"></fa-icon> {{ user.weight }}
+      </span>
+    </li>
+  </a>
+  }
+</ul>

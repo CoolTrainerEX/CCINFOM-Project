@@ -1,9 +1,29 @@
-import { Component } from "@angular/core";
+import { Component, Input } from "@angular/core";
+import { UserEntry } from "../../db/entry/user-entry";
+import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
+import { RouterLink } from "@angular/router";
+import {
+  faRulerVertical,
+  faUser,
+  faWeight,
+  faWeightHanging,
+} from "@fortawesome/free-solid-svg-icons";
 
 @Component({
   selector: "app-users-list",
-  imports: [],
+  imports: [RouterLink, FontAwesomeModule],
   templateUrl: "./users-list.html",
   styleUrl: "./users-list.css",
 })
-export class UsersList {}
+export class UsersList {
+  /**
+   * List to display
+   *
+   * @author Justin Ryan Uy
+   */
+  @Input({ required: true }) public list!: UserEntry[];
+
+  public readonly faUser = faUser;
+  public readonly faRulerVertical = faRulerVertical;
+  public readonly faWeightHanging = faWeightHanging;
+}

@@ -2,13 +2,12 @@
   <li class="p-4 pb-2 text-xs tracking-wide opacity-60">
     <ng-content></ng-content>
   </li>
-
   @for (run of list; track run.user_id + "-" + run.date) {
   <a [routerLink]="['route', run.route_id]">
     <li class="list-row">
       <div><fa-icon [icon]="faPersonRunning"></fa-icon></div>
       <div>
-        <div>Dio Lupa</div>
+        <div>{{ getRouteName(run) | async }}</div>
         <div class="text-xs font-semibold uppercase opacity-60">
           {{ run.date + "Z" | date:"short" }}
         </div>
@@ -17,7 +16,7 @@
         <fa-icon [icon]="faClock"></fa-icon> {{ run.duration_seconds }}
       </span>
       <span><fa-icon [icon]="faBolt"></fa-icon> {{ run.calories }}</span>
-      <span> <fa-icon [icon]="faShoePrints"></fa-icon> {{ run.steps }} </span>
+      <span> <fa-icon [icon]="faShoePrints"></fa-icon> {{ run.steps }}</span>
       <span>
         <fa-icon [icon]="faHeart"></fa-icon> {{ run.avg_heart_rate }}
       </span>
