@@ -22,23 +22,23 @@ export class RunEntry {
   @Column({ create: true, read: true }) public readonly steps!: number;
   @Column({ create: true, read: true }) public readonly avg_heart_rate!: number;
 
-  public get user() {
-    return inject(Db)
-      .read({
+  public async getUser(db: Db) {
+    return (
+      await db.read({
         entry: UserEntry,
         clause: "WHERE id = ?",
         bindValues: [this.user_id],
       })
-      .then((value) => value[0]);
+    )[0];
   }
 
-  public get route() {
-    return inject(Db)
-      .read({
+  public async getRoute(db: Db) {
+    return (
+      await db.read({
         entry: RouteEntry,
         clause: "WHERE id = ?",
         bindValues: [this.route_id],
       })
-      .then((value) => value[0]);
+    )[0];
   }
 }

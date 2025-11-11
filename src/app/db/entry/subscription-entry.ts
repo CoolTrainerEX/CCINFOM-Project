@@ -22,13 +22,13 @@ export class SubscriptionEntry {
   @Column({ create: true, read: true }) public readonly start_date!: Date;
   @Column({ create: true, read: true }) public readonly end_date!: Date;
 
-  public get user() {
-    return inject(Db)
-      .read({
+  public async getUser(db: Db) {
+    return (
+      await db.read({
         entry: UserEntry,
         clause: "WHERE id = ?",
         bindValues: [this.user_id],
       })
-      .then((value) => value[0]);
+    )[0];
   }
 }

@@ -20,13 +20,13 @@ export class LeaderboardEntry {
   @Column({ read: true }) public readonly value!: number;
   @Column({ read: true }) public readonly date!: Date;
 
-  public get user() {
-    return inject(Db)
-      .read({
+  public async getUser(db: Db) {
+    return (
+      await db.read({
         entry: UserEntry,
         clause: "WHERE id = ?",
         bindValues: [this.user_id],
       })
-      .then((value) => value[0]);
+    )[0];
   }
 }

@@ -17,13 +17,13 @@ export class LocationEntry {
   public readonly name!: string;
   @Column({ create: true, read: true }) public readonly sequence?: number;
 
-  public get route() {
-    return inject(Db)
-      .read({
+  public async getRoute(db: Db) {
+    return (
+      await db.read({
         entry: RouteEntry,
         clause: "WHERE id = ?",
         bindValues: [this.route_id],
       })
-      .then((value) => value[0]);
+    )[0];
   }
 }

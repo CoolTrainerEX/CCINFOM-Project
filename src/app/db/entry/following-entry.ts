@@ -15,23 +15,23 @@ export class FollowingEntry {
   @Column({ create: true, read: true }) public readonly user_id!: number;
   @Column({ create: true, read: true }) public readonly follow_id!: number;
 
-  public get user() {
-    return inject(Db)
-      .read({
+  public async getUser(db: Db) {
+    return (
+      await db.read({
         entry: UserEntry,
         clause: "WHERE id = ?",
         bindValues: [this.user_id],
       })
-      .then((value) => value[0]);
+    )[0];
   }
 
-  public get follow() {
-    return inject(Db)
-      .read({
+  public async getFollow(db: Db) {
+    return (
+      await db.read({
         entry: UserEntry,
         clause: "WHERE id = ?",
         bindValues: [this.follow_id],
       })
-      .then((value) => value[0]);
+    )[0];
   }
 }
