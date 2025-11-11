@@ -1,1 +1,6 @@
-<p>routes-search works!</p>
+<app-routes-list [list]="results">
+  <app-search
+    [query]="searchQuery"
+    (searchResultEvent)="search($event)"
+  ></app-search>
+</app-routes-list>

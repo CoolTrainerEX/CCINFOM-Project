@@ -1,1 +1,6 @@
-<p>users-search works!</p>
+<app-users-list [list]="results">
+  <app-search
+    [query]="searchQuery"
+    (searchResultEvent)="search($event)"
+  ></app-search>
+</app-users-list>

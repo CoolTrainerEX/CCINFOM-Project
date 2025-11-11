@@ -4,13 +4,12 @@ import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 import { Query } from "../db/query";
-import { EntryClass } from "../db/entry/entry";
 
 export type SearchQuery<T extends object = object> = Omit<
   Query<T>,
   "clause"
 > & {
-  clause?: `WHERE ${string} LIKE ?`;
+  clause: `WHERE ${string} LIKE ?`;
 };
 
 @Component({
@@ -39,15 +38,14 @@ export class Search<T extends object = object> implements OnInit {
 
   public constructor(private readonly db: Db) {}
 
-  ngOnInit(): void {
-    this.query.bindValues?.push("");
-
-    this.db.create;
+  public ngOnInit() {
+    this.query.bindValues = [...(this.query.bindValues ?? []), ""];
   }
 
   /**
    * Runs a search query to the {@link Db}
    *
+   * @private
    * @author Justin Ryan Uy
    * @returns `null`
    */

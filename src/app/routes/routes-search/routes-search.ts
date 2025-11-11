@@ -1,9 +1,40 @@
-import { Component } from "@angular/core";
+import { Component, Input, OnInit } from "@angular/core";
+import { Search, SearchQuery } from "../../search/search";
+import { RoutesList } from "../routes-list/routes-list";
+import { RouteEntry } from "../../db/entry/route-entry";
+import { Query } from "../../db/query";
 
 @Component({
   selector: "app-routes-search",
-  imports: [],
+  imports: [Search, RoutesList],
   templateUrl: "./routes-search.html",
   styleUrl: "./routes-search.css",
 })
-export class RoutesSearch {}
+export class RoutesSearch implements OnInit {
+  @Input({ required: true }) public query!: Omit<Query<RouteEntry>, "entry">;
+
+  public searchQuery!: SearchQuery<RouteEntry>;
+
+  public results: RouteEntry[] = [];
+
+  public ngOnInit() {
+    this.searchQuery = {
+      ...this.query,
+      entry: RouteEntry,
+      clause: (this.query.clause
+        ? this.query.clause + " AND routes.name LIKE ?"
+        : "WHERE routes.name LIKE ?") as typeof this.searchQuery.clause,
+    };
+  }
+
+  /**
+   * Sets the {@link RoutesList} to the search result
+   *
+   * @private
+   * @author Justin Ryan Uy
+   * @param results Results to set
+   */
+  public search(results: RouteEntry[]) {
+    this.results = results;
+  }
+}

@@ -45,6 +45,7 @@ export class Login {
   /**
    * Logs the user in on form submit
    *
+   * @private
    * @author Ayesa Tullao
    * @returns `null`
    */
@@ -68,6 +69,7 @@ export class Login {
   /**
    * Registers the user account and logs in on form submit
    *
+   * @private
    * @author Justin Ryan Uy
    * @returns `null`
    */
