@@ -13,16 +13,14 @@
           {{ run.date + "Z" | date:"short" }}
         </div>
       </div>
-      <div>
-        <span>
-          <fa-icon [icon]="faClock"></fa-icon>{{ run.duration_seconds }}
-        </span>
-        <span><fa-icon [icon]="faBolt"></fa-icon>{{ run.calories }}</span>
-        <span><fa-icon [icon]="faShoePrints"></fa-icon>{{ run.steps }}</span>
-        <span>
-          <fa-icon [icon]="faHeart"></fa-icon>{{ run.avg_heart_rate }}
-        </span>
-      </div>
+      <span>
+        <fa-icon [icon]="faClock"></fa-icon> {{ run.duration_seconds }}
+      </span>
+      <span><fa-icon [icon]="faBolt"></fa-icon> {{ run.calories }}</span>
+      <span> <fa-icon [icon]="faShoePrints"></fa-icon> {{ run.steps }} </span>
+      <span>
+        <fa-icon [icon]="faHeart"></fa-icon> {{ run.avg_heart_rate }}
+      </span>
     </li>
   </a>
   }
