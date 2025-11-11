@@ -3,7 +3,7 @@
  *
  * @author Justin Ryan Uy
  */
-export interface EntryClass<T = unknown> {
+export interface EntryClass<T extends object = object> {
   new (): T;
   data: EntryData<T>;
 }
@@ -15,7 +15,7 @@ export interface EntryClass<T = unknown> {
  * @template T Entry type
  * @see {@link EntryClass}
  */
-export interface EntryData<T = unknown> {
+export interface EntryData<T extends object = object> {
   /**
    * Table name
    *
@@ -23,6 +23,14 @@ export interface EntryData<T = unknown> {
    * @see {@link Table}
    */
   table: string;
+
+  /**
+   * Table joins
+   *
+   * @author Justin Ryan Uy
+   * @see {@link Join}
+   */
+  join: [keyof T, keyof object][];
 
   /**
    * Column names to put in queries
@@ -60,9 +68,10 @@ export interface EntryData<T = unknown> {
  * @author Justin Ryan Uy
  * @param constructor Constructor class to initialize
  */
-function initData(constructor: EntryClass) {
+function initData<T extends object>(constructor: EntryClass<T>) {
   constructor.data ??= {
     table: "",
+    join: [],
     cols: { create: [], read: [], update: [] },
   };
 }
@@ -88,13 +97,29 @@ export function Table(table: string) {
  * @param options Queries to put
  * @returns Property decorator to set the {@link EntryData.cols} data
  */
-export function Column(
+export function Column<T extends object>(
   options: Partial<Record<keyof EntryData["cols"], true>>,
 ) {
-  return ({ constructor }: EntryClass["prototype"], propertyKey: string) => {
-    initData(constructor);
+  return ({ constructor }: object, propertyKey: keyof T) => {
+    const c = constructor as EntryClass<T>;
+
+    initData(c);
 
     for (const option of Object.keys(options) as (keyof EntryData["cols"])[])
-      if (options[option]) constructor.data.cols[option].push(propertyKey);
+      if (options[option]) c.data.cols[option].push(propertyKey);
   };
 }
+
+// export function Join<F, P>(
+//   { data }: EntryClass<P>,
+//   [foreign, primary]: [keyof F, keyof P],
+// ) {
+//   return ({ constructor }: EntryClass["prototype"], propertyKey: string) => {
+//     initData(constructor);
+
+//     constructor.data.
+
+//     for (const option of Object.keys(options) as (keyof EntryData["cols"])[])
+//       if (options[option]) constructor.data.cols[option].push(propertyKey);
+//   };
+// }

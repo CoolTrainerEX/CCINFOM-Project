@@ -38,7 +38,7 @@ export class Db {
    * @param values Values to `INSERT`
    * @returns Query result
    */
-  public async create<T>({ data }: EntryClass<T>, values: T[]) {
+  public async create<T extends object>({ data }: EntryClass<T>, values: T[]) {
     if (!data.cols.create.length) throw new Error("No columns to create.");
 
     return (await this.#db).execute(
@@ -59,7 +59,11 @@ export class Db {
    * @param param0 Query
    * @returns List of entries
    */
-  public async read<T>({ entry, clause, bindValues }: Query<T>): Promise<T[]> {
+  public async read<T extends object>({
+    entry,
+    clause,
+    bindValues,
+  }: Query<T>): Promise<T[]> {
     if (!entry.data.cols.read.length) throw new Error("No columns to read.");
 
     return (
@@ -69,7 +73,7 @@ export class Db {
         `SELECT ${entry.data.cols.read.join(", ")} FROM ${entry.data.table} ${clause ?? ""}`,
         bindValues,
       )) as unknown[]
-    ).map((value) => Object.assign(new entry() as object, value) as T);
+    ).map((value) => Object.assign(new entry(), value) as T);
   }
 
   /**
@@ -81,7 +85,7 @@ export class Db {
    * @param value Value to `UPDATE`
    * @returns Query result
    */
-  public async update<T>(
+  public async update<T extends object>(
     { entry: { data }, clause, bindValues }: Query<T>,
     value: T,
   ) {
