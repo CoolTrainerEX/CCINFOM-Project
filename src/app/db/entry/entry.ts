@@ -110,11 +110,25 @@ export function Column<T extends object>(
 
     initData(c);
 
-    for (const option of Object.keys(options) as (keyof EntryData["cols"])[])
-      if (options[option]) c.data.cols[option].push(propertyKey);
+    for (const key in options) {
+      if (!Object.hasOwn(options, key)) continue;
+
+      const k = key as keyof typeof options;
+
+      if (options[k]) c.data.cols[k].push(propertyKey);
+    }
   };
 }
 
+/**
+ * Property decorator to set the {@link EntryData.join} tables
+ *
+ * @author Justin Ryan Uy
+ * @param entry Join entry type
+ * @param foreign_key Foreign key to join
+ * @param primary_key Primary key of join table
+ * @returns Property decorator to set the {@link EntryData.join} tables
+ */
 export function Join<T extends object, F extends object>(
   entry: EntryClass<F>,
   foreign_key: keyof T,

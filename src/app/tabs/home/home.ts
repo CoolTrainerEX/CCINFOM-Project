@@ -25,23 +25,21 @@ export class Home {
     private readonly session: Session,
   ) {
     session.user.subscribe((value) => {
-      console.log("a");
       db.read({
         entry: RunEntry,
-        clause: "WHERE user_id = ?",
+        clause: "WHERE runs.user_id = ?",
         bindValues: [value!.id],
       }).then((value) => (this.runsList = value));
 
       db.read({
         entry: RouteEntry,
-        clause: "WHERE user_id = ?",
+        clause: "WHERE routes.user_id = ?",
         bindValues: [value!.id],
       }).then((value) => (this.routesList = value));
 
       db.read({
         entry: UserEntry,
       }).then((value) => (this.usersList = value));
-      console.log("s");
     });
   }
 }
