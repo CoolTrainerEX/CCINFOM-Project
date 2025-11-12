@@ -58,14 +58,14 @@ export class Db {
    * @returns List of entries
    */
   public async read<T extends object>({
-    entry,
+    entry: { data },
     clause,
     bindValues,
   }: Query<T>): Promise<T[]> {
     return await (
       await this.#db
     ).select(
-      `SELECT ${[...entry.data.cols.read.map((col) => `${entry.data.table}.${String(col)}`), ...entry.data.join.map((join) => `JSON_OBJECT(${join.entry.data.cols.read.map((col) => `'${String(col)}', _${String(join.alias)}.${String(col)}`).join(", ")}) AS ${String(join.alias)}`)].join(", ")} FROM ${entry.data.table}${entry.data.join.map((join) => ` JOIN ${join.entry.data.table} AS _${String(join.alias)} ON ${entry.data.table}.${String(join.foreign_key)} = _${String(join.alias)}.${String(join.primary_key)}`).join("")} ${clause ?? ""}`,
+      `SELECT ${[...data.cols.read.map((col) => `${data.table}.${String(col)}`), ...data.join.map((join) => `JSON_OBJECT(${join.entry.data.cols.read.map((col) => `'${String(col)}', _${String(join.alias)}.${String(col)}`).join(", ")}) AS ${String(join.alias)}`)].join(", ")} FROM ${data.table}${data.join.map((join) => ` JOIN ${join.entry.data.table} AS _${String(join.alias)} ON ${data.table}.${String(join.foreign_key)} = _${String(join.alias)}.${String(join.primary_key)}`).join("")} ${clause ?? ""}`,
       bindValues,
     );
   }
