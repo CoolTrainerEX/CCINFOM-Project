@@ -81,7 +81,6 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "@tailwindcss/typography": "^0.5.19",
     "@tauri-apps/cli": "^2.8.4",
     "angular-eslint": "20.2.0",
     "eslint": "^9.36.0",

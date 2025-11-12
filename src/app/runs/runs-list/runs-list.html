@@ -1,11 +1,13 @@
-<ul class="list bg-base-100 rounded-box shadow-md">
+<ul class="list bg-base-200 rounded-box shadow-md">
   <li class="p-4 pb-2 text-xs tracking-wide opacity-60">
     <ng-content></ng-content>
   </li>
   @for (run of list; track run.user_id + "-" + run.date) {
   <a [routerLink]="['route', run.route_id]">
     <li class="list-row">
-      <div><fa-icon [icon]="faPersonRunning"></fa-icon></div>
+      <div class="text-accent">
+        <fa-icon [icon]="faPersonRunning"></fa-icon>
+      </div>
       <div>
         <div>a</div>
         <!-- <div>{{ getRouteName(run) | async }}></div> -->
@@ -13,12 +15,16 @@
           {{ run.date + "Z" | date:"short" }}
         </div>
       </div>
-      <span>
+      <span class="badge badge-primary badge-sm">
         <fa-icon [icon]="faClock"></fa-icon> {{ run.duration_seconds }}
       </span>
-      <span><fa-icon [icon]="faBolt"></fa-icon> {{ run.calories }}</span>
-      <span><fa-icon [icon]="faShoePrints"></fa-icon> {{ run.steps }}</span>
-      <span>
+      <span class="badge badge-primary badge-sm">
+        <fa-icon [icon]="faBolt"></fa-icon> {{ run.calories }}
+      </span>
+      <span class="badge badge-primary badge-sm">
+        <fa-icon [icon]="faShoePrints"></fa-icon> {{ run.steps }}
+      </span>
+      <span class="badge badge-primary badge-sm">
         <fa-icon [icon]="faHeart"></fa-icon> {{ run.avg_heart_rate }}
       </span>
     </li>

@@ -45,22 +45,26 @@
           required
         />
       </label>
-      <input
-        type="number"
-        class="input validator w-full"
-        placeholder="Height"
-        formControlName="height"
-        required
-        min="0"
-      />
-      <input
-        type="number"
-        class="input validator w-full"
-        placeholder="Weight"
-        formControlName="weight"
-        required
-        min="0"
-      />
+      <label class="input validator w-full">
+        <span class="badge badge-accent">m</span>
+        <input
+          type="number"
+          placeholder="Height"
+          formControlName="height"
+          required
+          min="0"
+        />
+      </label>
+      <label class="input validator w-full">
+        <span class="badge badge-accent">kg</span>
+        <input
+          type="number"
+          placeholder="Weight"
+          formControlName="weight"
+          required
+          min="0"
+        />
+      </label>
       <button type="submit" class="btn btn-primary w-full">Register</button>
     </form>
     } } @if (error) {
