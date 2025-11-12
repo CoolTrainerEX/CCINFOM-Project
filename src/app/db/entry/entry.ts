@@ -3,7 +3,7 @@
  *
  * @author Justin Ryan Uy
  */
-export interface EntryClass<T extends object = object> {
+export interface EntryClass<T extends object = any> {
   new (): T;
   data: EntryData<T>;
 }
@@ -31,7 +31,7 @@ export interface EntryData<T extends object = object> {
    * @see {@link Join}
    */
   join: {
-    entry: EntryClass<any>;
+    entry: EntryClass;
     alias: keyof T;
     foreign_key: keyof T;
     primary_key: keyof any;

@@ -5,7 +5,7 @@ import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 import { Query } from "../db/query";
 
-export type SearchQuery<T extends object = object> = Omit<
+export type SearchQuery<T extends object> = Omit<
   Query<T>,
   "clause"
 > & {
@@ -18,7 +18,7 @@ export type SearchQuery<T extends object = object> = Omit<
   templateUrl: "./search.html",
   styleUrl: "./search.css",
 })
-export class Search<T extends object = object> implements OnInit {
+export class Search<T extends object> implements OnInit {
   /**
    * Query to insert search into
    *
