@@ -4,11 +4,10 @@ import { RunsList } from "../../runs/runs-list/runs-list";
 import { Db } from "../../db/db";
 import { RunEntry } from "../../db/entry/run-entry";
 import { Session } from "../../session";
-import { UsersSearch } from "../../users/users-search/users-search";
 
 @Component({
   selector: "app-home",
-  imports: [RunsList, Stats, UsersSearch],
+  imports: [RunsList, Stats],
   templateUrl: "./home.html",
   styleUrl: "./home.css",
 })
@@ -22,7 +21,8 @@ export class Home {
     session.user.subscribe((value) => {
       db.read({
         entry: RunEntry,
-        clause: "WHERE runs.user_id = ?",
+        clause:
+          "WHERE runs.user_id = ? AND date BETWEEN DATE_SUB(NOW(), INTERVAL 7 DAY) AND NOW()",
         bindValues: [value!.id],
       }).then((value) => (this.runsList = value));
     });
