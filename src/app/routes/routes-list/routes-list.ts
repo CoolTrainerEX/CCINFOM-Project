@@ -1,4 +1,4 @@
-import { booleanAttribute, Component, input, Input } from "@angular/core";
+import { booleanAttribute, Component, input } from "@angular/core";
 import { RouteEntry } from "../../db/entry/route-entry";
 import { RouterLink } from "@angular/router";
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";

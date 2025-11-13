@@ -1,4 +1,4 @@
-import { Component, input, Input, OnInit, output } from "@angular/core";
+import { Component, input, OnInit, output } from "@angular/core";
 import { Db } from "../db/db";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";

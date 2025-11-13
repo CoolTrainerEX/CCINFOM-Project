@@ -1,4 +1,4 @@
-import { Component, input, Input, OnInit } from "@angular/core";
+import { Component, input, OnInit } from "@angular/core";
 import { Search, SearchQuery } from "../../search/search";
 import { UsersList } from "../users-list/users-list";
 import { UserEntry } from "../../db/entry/user-entry";

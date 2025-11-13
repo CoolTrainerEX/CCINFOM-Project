@@ -1,0 +1,5 @@
+@reference "../../../styles.css";
+
+.not-search {
+  @apply bg-base-200 rounded-box shadow-md;
+}

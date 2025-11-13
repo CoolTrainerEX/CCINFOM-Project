@@ -1,4 +1,4 @@
-import { Component, input, Input } from "@angular/core";
+import { Component, input } from "@angular/core";
 import { RunEntry } from "../../db/entry/run-entry";
 import { DatePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";

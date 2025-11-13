@@ -1,8 +1,8 @@
-<button class="btn btn-neutral" onclick="my_modal_2.showModal()">
+<button class="btn btn-neutral" (click)="modal.showModal()">
   <fa-icon [icon]="faMagnifyingGlass"></fa-icon>
 </button>
-<dialog id="my_modal_2" class="modal">
-  <div class="modal-box">
+<dialog #modal class="modal">
+  <div class="modal-box bg-base-200">
     <app-users-list [list]="results" search>
       <app-search
         [query]="searchQuery"

@@ -1,12 +1,14 @@
-import { Component, input, Input, OnInit } from "@angular/core";
+import { Component, input, OnInit } from "@angular/core";
 import { Search, SearchQuery } from "../../search/search";
 import { RoutesList } from "../routes-list/routes-list";
 import { RouteEntry } from "../../db/entry/route-entry";
 import { Query } from "../../db/query";
+import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
+import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 
 @Component({
   selector: "app-routes-search",
-  imports: [Search, RoutesList],
+  imports: [Search, RoutesList, FontAwesomeModule],
   templateUrl: "./routes-search.html",
   styleUrl: "./routes-search.css",
 })
@@ -20,6 +22,8 @@ export class RoutesSearch implements OnInit {
 
   public searchQuery!: SearchQuery<RouteEntry>;
   public results: RouteEntry[] = [];
+
+  public readonly faMagnifyingGlass = faMagnifyingGlass;
 
   public ngOnInit() {
     this.searchQuery = {
