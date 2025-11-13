@@ -1,5 +1,23 @@
 <div class="card bg-base-200 m-auto mt-20 w-96 shadow-xl">
   <div class="card-body">
+    <div role="tablist" class="tabs">
+      <a
+        role="tab"
+        class="tab"
+        [class.tab-active]="tab === 'login'"
+        (click)="tab = 'login'"
+      >
+        Login
+      </a>
+      <a
+        role="tab"
+        class="tab"
+        [class.tab-active]="tab === 'register'"
+        (click)="tab = 'register'"
+      >
+        Register
+      </a>
+    </div>
     @switch (tab) { @case ("login") {
     <h2 class="card-title">Login</h2>
     <form [formGroup]="loginForm" (submit)="login()" class="space-y-4">
@@ -72,13 +90,5 @@
       <span>{{ error.message }}</span>
     </div>
     }
-    <div class="card-actions mt-4 justify-end">
-      <button class="btn btn-secondary btn-sm" (click)="tab = 'login'">
-        Login
-      </button>
-      <button class="btn btn-secondary btn-sm" (click)="tab = 'register'">
-        Register
-      </button>
-    </div>
   </div>
 </div>

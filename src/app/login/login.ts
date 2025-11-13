@@ -29,7 +29,7 @@ export class Login {
   public readonly faRulerVertical = faRulerVertical;
   public readonly faWeightHanging = faWeightHanging;
 
-  #tab = "login";
+  #tab: "login" | "register" = "login";
   public error?: Error;
 
   public readonly loginForm = new FormGroup({
@@ -96,11 +96,11 @@ export class Login {
     this.login();
   }
 
-  public get tab(): string {
+  public get tab(): "login" | "register" {
     return this.#tab;
   }
 
-  public set tab(v: string) {
+  public set tab(v: "login" | "register") {
     this.#tab = v;
     delete this.error;
   }

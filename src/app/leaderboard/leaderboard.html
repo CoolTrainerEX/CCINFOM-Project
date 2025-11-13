@@ -1,1 +1,47 @@
-<p>leaderboard works!</p>
+<ul class="list bg-base-200 rounded-box overflow-auto shadow-md">
+  <li class="p-4 pb-2 text-xs tracking-wide opacity-60">
+    <ng-content></ng-content>
+  </li>
+  <div role="tablist" class="tabs">
+    <a
+      role="tab"
+      class="tab"
+      [class.tab-active]="tab === 'DISTANCE'"
+      (click)="tab = 'DISTANCE'"
+    >
+      Distance
+    </a>
+    <a
+      role="tab"
+      class="tab"
+      [class.tab-active]="tab === 'CALORIES'"
+      (click)="tab = 'CALORIES'"
+    >
+      Calories
+    </a>
+    <a
+      role="tab"
+      class="tab"
+      [class.tab-active]="tab === 'STEPS'"
+      (click)="tab = 'STEPS'"
+    >
+      Steps
+    </a>
+  </div>
+  @for (leaderboard of filterList(tab); track leaderboard.user_id + "-" +
+  leaderboard.metric + "-" + leaderboard.date) {
+  <li class="list-row">
+    <div class="font-thin tabular-nums opacity-30">{{ $index + 1 }}</div>
+    <div>{{ leaderboard.user.name }}</div>
+    <span class="badge badge-primary tabular-nums">
+      @switch (leaderboard.metric){ @case ("DISTANCE") {
+      <fa-icon [icon]="faRulerHorizontal"></fa-icon>
+      } @case ("CALORIES") {
+      <fa-icon [icon]="faBolt"></fa-icon>
+      } @case ("STEPS") {
+      <fa-icon [icon]="faShoePrints"></fa-icon>
+      } } {{ leaderboard.value }}
+    </span>
+  </li>
+  }
+</ul>
