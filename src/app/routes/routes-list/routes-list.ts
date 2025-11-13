@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { booleanAttribute, Component, input, Input } from "@angular/core";
 import { RouteEntry } from "../../db/entry/route-entry";
 import { RouterLink } from "@angular/router";
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
@@ -20,7 +20,14 @@ export class RoutesList {
    *
    * @author Justin Ryan Uy
    */
-  @Input({ required: true }) public list!: RouteEntry[];
+  public list = input.required<RouteEntry[]>();
+
+  /**
+   * Styles the list for search
+   *
+   * @author Justin Ryan Uy
+   */
+  public search = input(false, { transform: booleanAttribute });
 
   public readonly faMap = faMap;
   public readonly faRulerHorizontal = faRulerHorizontal;

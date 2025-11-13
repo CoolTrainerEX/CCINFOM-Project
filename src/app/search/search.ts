@@ -1,14 +1,11 @@
-import { Component, Input, OnInit, output } from "@angular/core";
+import { Component, input, Input, OnInit, output } from "@angular/core";
 import { Db } from "../db/db";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 import { Query } from "../db/query";
 
-export type SearchQuery<T extends object> = Omit<
-  Query<T>,
-  "clause"
-> & {
+export type SearchQuery<T extends object> = Omit<Query<T>, "clause"> & {
   clause: `WHERE ${string} LIKE ?`;
 };
 
@@ -24,7 +21,7 @@ export class Search<T extends object> implements OnInit {
    *
    * @author Justin Ryan Uy
    */
-  @Input({ required: true }) public query!: SearchQuery<T>;
+  public query = input.required<SearchQuery<T>>();
 
   /**
    * Search results
@@ -39,7 +36,7 @@ export class Search<T extends object> implements OnInit {
   public constructor(private readonly db: Db) {}
 
   public ngOnInit() {
-    this.query.bindValues = [...(this.query.bindValues ?? []), ""];
+    this.query().bindValues = [...(this.query().bindValues ?? []), ""];
   }
 
   /**
@@ -52,10 +49,9 @@ export class Search<T extends object> implements OnInit {
   public async search() {
     if (this.searchInput.invalid) return;
 
-    if (this.query.bindValues)
-      this.query.bindValues[this.query.bindValues.length - 1] =
-        `%${this.searchInput.value}%`;
+    this.query().bindValues![this.query().bindValues!.length - 1] =
+      `%${this.searchInput.value}%`;
 
-    this.searchResultEvent.emit(await this.db.read(this.query));
+    this.searchResultEvent.emit(await this.db.read(this.query()));
   }
 }

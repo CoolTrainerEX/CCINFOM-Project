@@ -3,7 +3,7 @@
     <ng-content></ng-content>
   </li>
 
-  @for (location of list; track location.route_id + "-" + location.sequence) {
+  @for (location of list(); track location.route_id + "-" + location.sequence) {
   <li class="list-row">
     <div class="text-xl font-thin tabular-nums opacity-30">
       {{ location.sequence }}

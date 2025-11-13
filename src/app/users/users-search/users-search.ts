@@ -1,28 +1,36 @@
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, input, Input, OnInit } from "@angular/core";
 import { Search, SearchQuery } from "../../search/search";
 import { UsersList } from "../users-list/users-list";
 import { UserEntry } from "../../db/entry/user-entry";
 import { Query } from "../../db/query";
+import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 
 @Component({
   selector: "app-users-search",
-  imports: [Search, UsersList],
+  imports: [Search, UsersList, FontAwesomeModule],
   templateUrl: "./users-search.html",
   styleUrl: "./users-search.css",
 })
 export class UsersSearch implements OnInit {
-  @Input({ required: true }) public query!: Omit<Query<UserEntry>, "entry">;
+  /**
+   * Query to insert search into
+   *
+   * @author Justin Ryan Uy
+   */
+  public query = input.required<Omit<Query<UserEntry>, "entry">>();
 
   public searchQuery!: SearchQuery<UserEntry>;
-
   public results: UserEntry[] = [];
+
+  public readonly faMagnifyingGlass = faMagnifyingGlass;
 
   public ngOnInit() {
     this.searchQuery = {
       ...this.query,
       entry: UserEntry,
-      clause: (this.query.clause
-        ? this.query.clause + " AND users.name LIKE ?"
+      clause: (this.query().clause
+        ? this.query().clause + " AND users.name LIKE ?"
         : "WHERE users.name LIKE ?") as typeof this.searchQuery.clause,
     };
   }

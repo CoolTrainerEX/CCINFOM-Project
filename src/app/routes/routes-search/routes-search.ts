@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, input, Input, OnInit } from "@angular/core";
 import { Search, SearchQuery } from "../../search/search";
 import { RoutesList } from "../routes-list/routes-list";
 import { RouteEntry } from "../../db/entry/route-entry";
@@ -11,18 +11,22 @@ import { Query } from "../../db/query";
   styleUrl: "./routes-search.css",
 })
 export class RoutesSearch implements OnInit {
-  @Input({ required: true }) public query!: Omit<Query<RouteEntry>, "entry">;
+  /**
+   * Query to insert search into
+   *
+   * @author Justin Ryan Uy
+   */
+  public query = input.required<Omit<Query<RouteEntry>, "entry">>();
 
   public searchQuery!: SearchQuery<RouteEntry>;
-
   public results: RouteEntry[] = [];
 
   public ngOnInit() {
     this.searchQuery = {
       ...this.query,
       entry: RouteEntry,
-      clause: (this.query.clause
-        ? this.query.clause + " AND routes.name LIKE ?"
+      clause: (this.query().clause
+        ? this.query().clause + " AND routes.name LIKE ?"
         : "WHERE routes.name LIKE ?") as typeof this.searchQuery.clause,
     };
   }

@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, computed, input } from "@angular/core";
 import { LocationEntry } from "../../db/entry/location-entry";
 
 @Component({
@@ -13,5 +13,5 @@ export class LocationsList {
    *
    * @author Justin Ryan Uy
    */
-  @Input({ required: true }) public list!: LocationEntry[];
+  public list = input.required<LocationEntry[]>();
 }

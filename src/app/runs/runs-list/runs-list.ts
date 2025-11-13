@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, input, Input } from "@angular/core";
 import { RunEntry } from "../../db/entry/run-entry";
 import { DatePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
@@ -23,7 +23,7 @@ export class RunsList {
    *
    * @author Justin Ryan Uy
    */
-  @Input({ required: true }) public list!: RunEntry[];
+  public list = input.required<RunEntry[]>();
 
   public readonly faPersonRunning = faPersonRunning;
   public readonly faClock = faClock;

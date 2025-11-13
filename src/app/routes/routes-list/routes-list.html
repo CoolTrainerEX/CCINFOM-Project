@@ -2,7 +2,7 @@
   <li class="p-4 pb-2 text-xs tracking-wide opacity-60">
     <ng-content></ng-content>
   </li>
-  @for (route of list; track route.id) {
+  @for (route of list(); track route.id) {
   <a [routerLink]="['route', route.id]">
     <li class="list-row">
       <div class="text-accent"><fa-icon [icon]="faMap"></fa-icon></div>

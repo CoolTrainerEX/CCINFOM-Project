@@ -1,6 +1,16 @@
-<app-users-list [list]="results">
-  <app-search
-    [query]="searchQuery"
-    (searchResultEvent)="search($event)"
-  ></app-search>
-</app-users-list>
+<button class="btn btn-neutral" onclick="my_modal_2.showModal()">
+  <fa-icon [icon]="faMagnifyingGlass"></fa-icon>
+</button>
+<dialog id="my_modal_2" class="modal">
+  <div class="modal-box">
+    <app-users-list [list]="results" search>
+      <app-search
+        [query]="searchQuery"
+        (searchResultEvent)="search($event)"
+      ></app-search>
+    </app-users-list>
+  </div>
+  <form method="dialog" class="modal-backdrop">
+    <button>close</button>
+  </form>
+</dialog>
