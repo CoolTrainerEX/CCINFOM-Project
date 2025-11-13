@@ -10,7 +10,12 @@ import { Session } from "../session";
 import { Db } from "../db/db";
 import { UserEntry } from "../db/entry/user-entry";
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
-import { faKey, faUser } from "@fortawesome/free-solid-svg-icons";
+import {
+  faKey,
+  faRulerVertical,
+  faUser,
+  faWeightHanging,
+} from "@fortawesome/free-solid-svg-icons";
 
 @Component({
   selector: "app-login",
@@ -21,6 +26,9 @@ import { faKey, faUser } from "@fortawesome/free-solid-svg-icons";
 export class Login {
   public readonly faUser = faUser;
   public readonly faKey = faKey;
+  public readonly faRulerVertical = faRulerVertical;
+  public readonly faWeightHanging = faWeightHanging;
+
   #tab = "login";
   public error?: Error;
 
