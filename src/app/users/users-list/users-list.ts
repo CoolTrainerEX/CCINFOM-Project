@@ -21,14 +21,14 @@ export class UsersList {
    *
    * @author Justin Ryan Uy
    */
-  public list = input.required<UserEntry[]>();
+  public readonly list = input.required<UserEntry[]>();
 
   /**
    * Styles the list for search
    *
    * @author Justin Ryan Uy
    */
-  public search = input(false, { transform: booleanAttribute });
+  public readonly search = input(false, { transform: booleanAttribute });
 
   public readonly faUser = faUser;
   public readonly faRulerVertical = faRulerVertical;

@@ -18,7 +18,7 @@ export class UsersSearch implements OnInit {
    *
    * @author Justin Ryan Uy
    */
-  public query = input.required<Omit<Query<UserEntry>, "entry">>();
+  public readonly query = input.required<Omit<Query<UserEntry>, "entry">>();
 
   public searchQuery!: SearchQuery<UserEntry>;
   public results: UserEntry[] = [];

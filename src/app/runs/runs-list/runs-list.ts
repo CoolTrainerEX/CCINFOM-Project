@@ -23,7 +23,7 @@ export class RunsList {
    *
    * @author Justin Ryan Uy
    */
-  public list = input.required<RunEntry[]>();
+  public readonly list = input.required<RunEntry[]>();
 
   public readonly faPersonRunning = faPersonRunning;
   public readonly faClock = faClock;

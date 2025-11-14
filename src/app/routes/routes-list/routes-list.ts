@@ -20,14 +20,14 @@ export class RoutesList {
    *
    * @author Justin Ryan Uy
    */
-  public list = input.required<RouteEntry[]>();
+  public readonly list = input.required<RouteEntry[]>();
 
   /**
    * Styles the list for search
    *
    * @author Justin Ryan Uy
    */
-  public search = input(false, { transform: booleanAttribute });
+  public readonly search = input(false, { transform: booleanAttribute });
 
   public readonly faMap = faMap;
   public readonly faRulerHorizontal = faRulerHorizontal;

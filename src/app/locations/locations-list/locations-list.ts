@@ -13,5 +13,5 @@ export class LocationsList {
    *
    * @author Justin Ryan Uy
    */
-  public list = input.required<LocationEntry[]>();
+  public readonly list = input.required<LocationEntry[]>();
 }

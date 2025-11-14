@@ -18,7 +18,7 @@ export class RoutesSearch implements OnInit {
    *
    * @author Justin Ryan Uy
    */
-  public query = input.required<Omit<Query<RouteEntry>, "entry">>();
+  public readonly query = input.required<Omit<Query<RouteEntry>, "entry">>();
 
   public searchQuery!: SearchQuery<RouteEntry>;
   public results: RouteEntry[] = [];

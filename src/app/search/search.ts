@@ -21,7 +21,7 @@ export class Search<T extends object> implements OnInit {
    *
    * @author Justin Ryan Uy
    */
-  public query = input.required<SearchQuery<T>>();
+  public readonly query = input.required<SearchQuery<T>>();
 
   /**
    * Search results

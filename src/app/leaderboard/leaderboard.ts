@@ -19,7 +19,7 @@ export class Leaderboard {
    *
    * @author Justin Ryan Uy
    */
-  public list = input.required<LeaderboardEntry[]>();
+  public readonly list = input.required<LeaderboardEntry[]>();
 
   public readonly faRulerHorizontal = faRulerHorizontal;
   public readonly faBolt = faBolt;
@@ -28,6 +28,8 @@ export class Leaderboard {
   public tab: LeaderboardEntry["metric"] = "DISTANCE";
 
   public filterList(metric: LeaderboardEntry["metric"]) {
-    return this.list().filter((value) => value.metric === metric);
+    return this.list()
+      .filter((value) => value.metric === metric)
+      .sort((a, b) => b.value - a.value);
   }
 }
