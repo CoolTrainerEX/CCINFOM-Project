@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, signal } from "@angular/core";
 import { BehaviorSubject, Observable } from "rxjs";
 import { Db } from "./db/db";
 import { UserEntry } from "./db/entry/user-entry";
@@ -18,7 +18,7 @@ export class Session {
    *
    * @author Justin Ryan Uy
    */
-  #user = new BehaviorSubject<UserEntry | undefined>(undefined);
+  #user = signal<UserEntry | undefined>(undefined);
 
   public constructor(
     private readonly router: Router,
@@ -30,7 +30,7 @@ export class Session {
    *
    * @author Justin Ryan Uy
    */
-  public get user(): Observable<UserEntry | undefined> {
+  public get user() {
     return this.#user;
   }
 
@@ -45,11 +45,11 @@ export class Session {
   public async login(name: string, password: string) {
     const [user] = await this.db.read({
       entry: UserEntry,
-      clause: "WHERE name = ? AND password = ?",
+      clause: "WHERE users.name = ? AND users.password = ?",
       bindValues: [name, password],
     });
 
-    if (user) this.#user.next(user);
+    if (user) this.#user.set(user);
     return !!user;
   }
 
@@ -59,7 +59,7 @@ export class Session {
    * @author Justin Ryan Uy
    */
   public logout() {
-    this.#user.next(undefined);
+    this.#user.set(undefined);
     this.router.navigate(["login"]);
   }
 
@@ -70,6 +70,6 @@ export class Session {
    * @returns `boolean` value if {@link user} is logged in
    */
   public isLoggedIn() {
-    return !!this.#user.getValue();
+    return !!this.#user();
   }
 }

@@ -7,6 +7,7 @@ import { User } from "./users/user/user";
 import { Route } from "./routes/route/route";
 import { Login } from "./login/login";
 import { authGuard } from "./auth-guard";
+import { RouteCustom } from "./routes/route-custom/route-custom";
 
 export const routes: Routes = [
   {
@@ -32,6 +33,11 @@ export const routes: Routes = [
   {
     path: "user/:id",
     component: User,
+    canActivate: [authGuard],
+  },
+  {
+    path: "route/custom",
+    component: RouteCustom,
     canActivate: [authGuard],
   },
   {
