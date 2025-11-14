@@ -1,30 +1,32 @@
-import { Component } from "@angular/core";
+import { Component, computed } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { RouteEntry } from "../../db/entry/route-entry";
 import { Db } from "../../db/db";
+import { toSignal } from "@angular/core/rxjs-interop";
+import { AsyncPipe } from "@angular/common";
 
 @Component({
   selector: "app-route",
-  imports: [],
+  imports: [AsyncPipe],
   templateUrl: "./route.html",
   styleUrl: "./route.css",
 })
 export class Route {
-  public entry!: RouteEntry;
+  public readonly entry;
 
   public constructor(
     private readonly route: ActivatedRoute,
     private readonly db: Db,
   ) {
-    route.params.subscribe(
-      async (value) =>
-        (this.entry = (
+    this.entry = computed(
+      async () =>
+        (
           await db.read({
             entry: RouteEntry,
             clause: "WHERE routes.id = ?",
-            bindValues: [value],
+            bindValues: [toSignal(route.params)()!["id"]],
           })
-        )[0]),
+        )[0],
     );
   }
 }

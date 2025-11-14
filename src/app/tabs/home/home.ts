@@ -24,7 +24,7 @@ export class Home {
         entry: RunEntry,
         clause:
           "WHERE runs.user_id = ? AND date BETWEEN DATE_SUB(NOW(), INTERVAL 7 DAY) AND NOW()",
-        bindValues: [session.user()!.id],
+        bindValues: [session.user()?.id],
       }),
     );
   }
