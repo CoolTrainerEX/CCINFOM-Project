@@ -5,7 +5,7 @@
   <div class="modal-box">
     <app-routes-list [list]="results" search>
       <app-search
-        [query]="searchQuery"
+        [query]="searchQuery()"
         (searchResultEvent)="search($event)"
       ></app-search>
     </app-routes-list>

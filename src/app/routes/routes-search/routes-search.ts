@@ -1,4 +1,4 @@
-import { Component, input, OnInit } from "@angular/core";
+import { Component, computed, input, Signal } from "@angular/core";
 import { Search, SearchQuery } from "../../search/search";
 import { RoutesList } from "../routes-list/routes-list";
 import { RouteEntry } from "../../db/entry/route-entry";
@@ -12,7 +12,7 @@ import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
   templateUrl: "./routes-search.html",
   styleUrl: "./routes-search.css",
 })
-export class RoutesSearch implements OnInit {
+export class RoutesSearch {
   /**
    * Query to insert search into
    *
@@ -20,20 +20,19 @@ export class RoutesSearch implements OnInit {
    */
   public readonly query = input.required<Omit<Query<RouteEntry>, "entry">>();
 
-  public searchQuery!: SearchQuery<RouteEntry>;
-  public results: RouteEntry[] = [];
-
-  public readonly faMagnifyingGlass = faMagnifyingGlass;
-
-  public ngOnInit() {
-    this.searchQuery = {
-      ...this.query,
+  public readonly searchQuery: Signal<SearchQuery<RouteEntry>> = computed(
+    () => ({
+      ...this.query(),
       entry: RouteEntry,
       clause: (this.query().clause
         ? this.query().clause + " AND routes.name LIKE ?"
-        : "WHERE routes.name LIKE ?") as typeof this.searchQuery.clause,
-    };
-  }
+        : "WHERE routes.name LIKE ?") as SearchQuery<RouteEntry>["clause"],
+    }),
+  );
+
+  public results: RouteEntry[] = [];
+
+  public readonly faMagnifyingGlass = faMagnifyingGlass;
 
   /**
    * Sets the {@link RoutesList} to the search result

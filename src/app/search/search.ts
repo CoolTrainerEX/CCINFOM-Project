@@ -1,4 +1,4 @@
-import { Component, input, OnInit, output } from "@angular/core";
+import { Component, input, output } from "@angular/core";
 import { Db } from "../db/db";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
@@ -15,7 +15,7 @@ export type SearchQuery<T extends object> = Omit<Query<T>, "clause"> & {
   templateUrl: "./search.html",
   styleUrl: "./search.css",
 })
-export class Search<T extends object> implements OnInit {
+export class Search<T extends object> {
   /**
    * Query to insert search into
    *
@@ -35,10 +35,6 @@ export class Search<T extends object> implements OnInit {
 
   public constructor(private readonly db: Db) {}
 
-  public ngOnInit() {
-    this.query().bindValues = [...(this.query().bindValues ?? []), ""];
-  }
-
   /**
    * Runs a search query to the {@link Db}
    *
@@ -49,9 +45,14 @@ export class Search<T extends object> implements OnInit {
   public async search() {
     if (this.searchInput.invalid) return;
 
-    this.query().bindValues![this.query().bindValues!.length - 1] =
-      `%${this.searchInput.value}%`;
-
-    this.searchResultEvent.emit(await this.db.read(this.query()));
+    this.searchResultEvent.emit(
+      await this.db.read({
+        ...this.query(),
+        bindValues: [
+          ...(this.query().bindValues ?? []),
+          `%${this.searchInput.value}%`,
+        ],
+      }),
+    );
   }
 }

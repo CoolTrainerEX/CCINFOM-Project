@@ -5,7 +5,7 @@
   <div class="modal-box bg-base-200">
     <app-users-list [list]="results" search>
       <app-search
-        [query]="searchQuery"
+        [query]="searchQuery()"
         (searchResultEvent)="search($event)"
       ></app-search>
     </app-users-list>
