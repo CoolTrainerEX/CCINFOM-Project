@@ -40,7 +40,7 @@ export class Search<T extends object> {
    *
    * @private
    * @author Justin Ryan Uy
-   * @returns `null`
+   * @returns `void`
    */
   public async search() {
     if (this.searchInput.invalid) return;

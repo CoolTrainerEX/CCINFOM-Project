@@ -1,1 +1,38 @@
-<p>user works!</p>
+<div class="prose">
+  <h1>{{ (entry() | async)?.name }}</h1>
+  <div class="flex w-full flex-col gap-4 lg:flex-row">
+    <span class="badge badge-primary">
+      <fa-icon [icon]="faRulerVertical"></fa-icon>
+      <strong class="text-primary-content">Height:</strong> {{ (entry() |
+      async)?.height }} m
+    </span>
+    <span class="badge badge-primary">
+      <fa-icon [icon]="faWeightHanging"></fa-icon>
+      <strong class="text-primary-content">Weight:</strong> {{ (entry() |
+      async)?.weight }} kg
+    </span>
+  </div>
+</div>
+<div class="divider"></div>
+<div class="flex w-full flex-col lg:flex-row">
+  <app-runs-list [list]="(runsList() | async)!" class="grow">
+    Runs
+  </app-runs-list>
+  <div class="divider lg:divider-horizontal"></div>
+  <app-routes-list [list]="(routesList() | async)!" class="grow">
+    Routes
+  </app-routes-list>
+</div>
+<div class="divider"></div>
+<app-stats></app-stats>
+<div class="fab">
+  @switch (canFollow() | async) { @case (1) {
+  <button class="btn btn-lg btn-circle btn-error" (click)="unfollow()">
+    <fa-icon [icon]="faUserMinus"></fa-icon>
+  </button>
+  } @case (2) {
+  <button class="btn btn-lg btn-circle btn-accent" (click)="follow()">
+    <fa-icon [icon]="faUserPlus"></fa-icon>
+  </button>
+  } }
+</div>

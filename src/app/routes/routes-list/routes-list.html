@@ -3,7 +3,7 @@
     <ng-content></ng-content>
   </li>
   @for (route of list(); track route.id) {
-  <a [routerLink]="['route', route.id]">
+  <a [routerLink]="['/route', route.id]">
     <li class="list-row">
       <div class="text-secondary"><fa-icon [icon]="faMap"></fa-icon></div>
       <div>

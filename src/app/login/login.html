@@ -20,7 +20,11 @@
     </div>
     @switch (tab) { @case ("login") {
     <h2 class="card-title">Login</h2>
-    <form [formGroup]="loginForm" (submit)="login()" class="space-y-4">
+    <form
+      [formGroup]="loginForm"
+      (submit)="login()"
+      class="flex flex-col gap-4"
+    >
       <label class="input validator w-full">
         <fa-icon [icon]="faUser"></fa-icon>
         <input
@@ -45,7 +49,11 @@
     </form>
     } @case ("register") {
     <h2 class="card-title">Register</h2>
-    <form [formGroup]="registerForm" (submit)="register()" class="space-y-4">
+    <form
+      [formGroup]="registerForm"
+      (submit)="register()"
+      class="flex flex-col gap-4"
+    >
       <label class="input validator w-full">
         <fa-icon [icon]="faUser"></fa-icon>
         <input

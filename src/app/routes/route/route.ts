@@ -1,4 +1,4 @@
-import { Component, computed, Signal } from "@angular/core";
+import { Component, computed } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { RouteEntry } from "../../db/entry/route-entry";
 import { Db } from "../../db/db";
@@ -126,16 +126,17 @@ export class Route {
    *
    * @private
    * @author Justin Ryan Uy
+   * @returns `void`
    */
   public async log() {
     if (this.logForm.invalid) return;
 
-    return this.db.create(RunEntry, [
+    this.db.create(RunEntry, [
       {
-        ...this.logForm.value,
+        ...Object.assign(new RunEntry(), this.logForm.value),
         user_id: this.session.user()?.id,
         route_id: (await this.entry()).id,
-      },
+      } as RunEntry,
     ]);
   }
 }

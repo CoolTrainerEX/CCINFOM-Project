@@ -3,7 +3,7 @@
     <ng-content></ng-content>
   </li>
   @for (user of list(); track user.id) {
-  <a [routerLink]="['user', user.id]">
+  <a [routerLink]="['/user', user.id]">
     <li class="list-row">
       <div class="text-secondary"><fa-icon [icon]="faUser"></fa-icon></div>
       <div>{{ user.name }}</div>

@@ -3,7 +3,7 @@
     <ng-content></ng-content>
   </li>
   @for (run of list(); track run.user_id + "-" + run.date) {
-  <a [routerLink]="['route', run.route_id]">
+  <a [routerLink]="['/route', run.route_id]">
     <li class="list-row">
       <div class="text-secondary">
         <fa-icon [icon]="faPersonRunning"></fa-icon>

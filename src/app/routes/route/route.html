@@ -1,11 +1,13 @@
 <div class="prose">
   <h1>{{ (entry() | async)?.name }}</h1>
   <h2>{{ (entry() | async)?.user?.name }}</h2>
-  <span class="badge badge-primary">
-    <fa-icon [icon]="faRulerHorizontal"></fa-icon>
-    <strong class="text-primary-content">Distance:</strong> {{ (entry() |
-    async)?.distance }} km
-  </span>
+  <div class="flex w-full flex-col gap-4 lg:flex-row">
+    <span class="badge badge-primary">
+      <fa-icon [icon]="faRulerHorizontal"></fa-icon>
+      <strong class="text-primary-content">Distance:</strong> {{ (entry() |
+      async)?.distance }} km
+    </span>
+  </div>
 </div>
 <div class="divider"></div>
 <app-locations-list [list]="(locationsList() | async)!">
@@ -45,7 +47,7 @@
       <form
         [formGroup]="logForm"
         (submit)="log(); modal.close();"
-        class="space-y-4"
+        class="flex flex-col gap-4"
       >
         <label class="input validator w-full">
           <fa-icon [icon]="faClock"></fa-icon>

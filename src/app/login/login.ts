@@ -55,7 +55,7 @@ export class Login {
    *
    * @private
    * @author Ayesa Tullao
-   * @returns `null`
+   * @returns `void`
    */
   public async login() {
     if (this.loginForm.invalid) return;
@@ -79,7 +79,7 @@ export class Login {
    *
    * @private
    * @author Justin Ryan Uy
-   * @returns `null`
+   * @returns `void`
    */
   public async register() {
     if (this.registerForm.invalid) return;
