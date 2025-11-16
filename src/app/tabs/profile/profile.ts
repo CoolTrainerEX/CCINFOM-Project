@@ -13,6 +13,7 @@ import {
   faCalendarXmark,
   faKey,
   faMoneyBill,
+  faRightFromBracket,
   faRulerVertical,
   faUser,
   faWeightHanging,
@@ -54,6 +55,7 @@ export class Profile {
   public readonly faCalendarXmark = faCalendarXmark;
   public readonly faCalendar = faCalendar;
   public readonly faMoneyBill = faMoneyBill;
+  public readonly faRightFromBracket = faRightFromBracket;
 
   public readonly userId = computed(() => this.session.user()?.id);
 
@@ -154,5 +156,14 @@ export class Profile {
     ]);
 
     this.updateSubscriptionsList.update((value) => !value);
+  }
+
+  /**
+   * Logs the user out
+   *
+   * @author Justin Ryan Uy
+   */
+  public logout() {
+    this.session.logout();
   }
 }
