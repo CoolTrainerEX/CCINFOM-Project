@@ -5,7 +5,7 @@
   @for (user of list(); track user.id) {
   <a [routerLink]="['user', user.id]">
     <li class="list-row">
-      <div class="text-accent"><fa-icon [icon]="faUser"></fa-icon></div>
+      <div class="text-secondary"><fa-icon [icon]="faUser"></fa-icon></div>
       <div>{{ user.name }}</div>
       <span class="badge badge-primary">
         <fa-icon [icon]="faRulerVertical"></fa-icon> {{ user.height }}

@@ -27,9 +27,7 @@ export class Leaderboard {
 
   public tab: LeaderboardEntry["metric"] = "DISTANCE";
 
-  public filterList(metric: LeaderboardEntry["metric"]) {
-    return this.list()
-      .filter((value) => value.metric === metric)
-      .sort((a, b) => b.value - a.value);
+  public get filterList() {
+    return this.list().filter((value) => value.metric === this.tab);
   }
 }

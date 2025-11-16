@@ -13,17 +13,19 @@ import { AsyncPipe } from "@angular/common";
   styleUrl: "./home.css",
 })
 export class Home {
+  public readonly userName;
   public readonly runsList;
 
   public constructor(
     private readonly db: Db,
     private readonly session: Session,
   ) {
+    this.userName = computed(() => session.user()?.name);
+
     this.runsList = computed(() =>
       db.read({
         entry: RunEntry,
-        clause:
-          "WHERE runs.user_id = ? AND date BETWEEN DATE_SUB(NOW(), INTERVAL 7 DAY) AND NOW()",
+        clause: "WHERE runs.user_id = ? ORDER BY runs.date DESC LIMIT 5",
         bindValues: [session.user()?.id],
       }),
     );

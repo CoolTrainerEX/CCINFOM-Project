@@ -1,1 +1,89 @@
-<h1>{{ (entry() | async)?.name }}</h1>
+<div class="prose">
+  <h1>{{ (entry() | async)?.name }}</h1>
+  <h2>{{ (entry() | async)?.user?.name }}</h2>
+  <span class="badge badge-primary">
+    <fa-icon [icon]="faRulerHorizontal"></fa-icon>
+    <strong class="text-primary-content">Distance:</strong> {{ (entry() |
+    async)?.distance }} km
+  </span>
+</div>
+<div class="divider"></div>
+<app-locations-list [list]="(locationsList() | async)!">
+  Locations
+</app-locations-list>
+<div class="divider"></div>
+<app-users-list [list]="(usersList() | async)!">
+  Runs
+  <div role="tablist" class="tabs tabs-border">
+    <a
+      role="tab"
+      class="tab"
+      [class.tab-active]="tab === 'overall'"
+      (click)="tab = 'overall'"
+    >
+      Overall
+    </a>
+    <a
+      role="tab"
+      class="tab"
+      [class.tab-active]="tab === 'following'"
+      (click)="tab = 'following'"
+    >
+      Following
+    </a>
+  </div>
+</app-users-list>
+<!-- <div class="fab">
+  <button class="btn btn-lg btn-circle btn-accent" (click)="modal.showModal()">
+    <fa-icon [icon]="faPersonRunning"></fa-icon>
+  </button>
+</div>
+<dialog #modal class="modal">
+  <div class="modal-box bg-base-200">
+    <h2 class="card-title">Register</h2>
+    <form [formGroup]="logForm" (submit)="log()" class="space-y-4">
+      <label class="input validator w-full">
+        <fa-icon [icon]="faUser"></fa-icon>
+        <input
+          type="text"
+          placeholder="Username"
+          formControlName="name"
+          required
+        />
+      </label>
+      <label class="input validator w-full">
+        <fa-icon [icon]="faKey"></fa-icon>
+        <input
+          type="password"
+          placeholder="Password"
+          formControlName="password"
+          required
+        />
+      </label>
+      <label class="input validator w-full">
+        <fa-icon [icon]="faRulerVertical"></fa-icon>
+        <input
+          type="number"
+          placeholder="Height"
+          formControlName="height"
+          required
+          min="0"
+        />
+      </label>
+      <label class="input validator w-full">
+        <fa-icon [icon]="faWeightHanging"></fa-icon>
+        <input
+          type="number"
+          placeholder="Weight"
+          formControlName="weight"
+          required
+          min="0"
+        />
+      </label>
+      <button type="submit" class="btn btn-primary w-full">Register</button>
+    </form>
+  </div>
+  <form method="dialog" class="modal-backdrop">
+    <button>close</button>
+  </form>
+</dialog> -->

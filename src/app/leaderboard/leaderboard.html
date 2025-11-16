@@ -1,34 +1,34 @@
 <ul class="list bg-base-200 rounded-box overflow-auto shadow-md">
   <li class="p-4 pb-2 text-xs tracking-wide opacity-60">
     <ng-content></ng-content>
+    <div role="tablist" class="tabs tabs-border">
+      <a
+        role="tab"
+        class="tab"
+        [class.tab-active]="tab === 'DISTANCE'"
+        (click)="tab = 'DISTANCE'"
+      >
+        Distance
+      </a>
+      <a
+        role="tab"
+        class="tab"
+        [class.tab-active]="tab === 'CALORIES'"
+        (click)="tab = 'CALORIES'"
+      >
+        Calories
+      </a>
+      <a
+        role="tab"
+        class="tab"
+        [class.tab-active]="tab === 'STEPS'"
+        (click)="tab = 'STEPS'"
+      >
+        Steps
+      </a>
+    </div>
   </li>
-  <div role="tablist" class="tabs">
-    <a
-      role="tab"
-      class="tab"
-      [class.tab-active]="tab === 'DISTANCE'"
-      (click)="tab = 'DISTANCE'"
-    >
-      Distance
-    </a>
-    <a
-      role="tab"
-      class="tab"
-      [class.tab-active]="tab === 'CALORIES'"
-      (click)="tab = 'CALORIES'"
-    >
-      Calories
-    </a>
-    <a
-      role="tab"
-      class="tab"
-      [class.tab-active]="tab === 'STEPS'"
-      (click)="tab = 'STEPS'"
-    >
-      Steps
-    </a>
-  </div>
-  @for (leaderboard of filterList(tab); track leaderboard.user_id + "-" +
+  @for (leaderboard of filterList; track leaderboard.user_id + "-" +
   leaderboard.metric + "-" + leaderboard.date) {
   <li class="list-row">
     <div class="font-thin tabular-nums opacity-30">{{ $index + 1 }}</div>

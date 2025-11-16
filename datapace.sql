@@ -1,4 +1,3 @@
--- mysqldump -u root -p --databases datapace > datapace_dump.sql
 CREATE DATABASE IF NOT EXISTS datapace;
 
 USE datapace;
@@ -148,3 +147,123 @@ SET
   );
 END //
 DELIMITER ;
+
+INSERT INTO
+  users (name, password, height, weight)
+VALUES
+  ('Alpha', '123', 1.9, 60),
+  ('Bravo', '123', 1.8, 61),
+  ('Charlie', '123', 1.7, 62),
+  ('Delta', '123', 1.6, 63),
+  ('Echo', '123', 1.5, 64),
+  ('Foxtrot', '123', 1.4, 65),
+  ('Golf', '123', 1.3, 66),
+  ('Hotel', '123', 1.2, 67),
+  ('India', '123', 1.1, 68),
+  ('Juliet', '123', 1, 69);
+
+INSERT INTO
+  followings
+VALUES
+  (1, 2),
+  (1, 3),
+  (2, 3),
+  (2, 4),
+  (3, 4),
+  (3, 5),
+  (4, 5),
+  (4, 6),
+  (5, 6),
+  (5, 7),
+  (6, 7),
+  (6, 8),
+  (7, 8),
+  (7, 9),
+  (8, 9),
+  (8, 10),
+  (9, 10),
+  (9, 1),
+  (10, 1),
+  (10, 2);
+
+INSERT INTO
+  routes (user_id, name, distance)
+VALUES
+  (1, 'Caloocan Trail', 10),
+  (1, 'Malabon Steets', 9),
+  (2, 'Muntinlupa Towns', 8),
+  (2, 'Pasay Places', 7),
+  (3, 'Quezon City Restos', 6),
+  (3, 'Valenzuela Trees', 5),
+  (4, 'Las Pinas Homes', 4),
+  (4, 'Mandaluyong Shops', 3),
+  (5, 'Navotas Paths', 2),
+  (5, 'Pasig Walks', 1);
+
+INSERT INTO
+  locations
+VALUES
+  (1, 'Jollibee', 1),
+  (1, 'Petron', 2),
+  (1, 'Burger King', 3),
+  (2, 'Caltex', 1),
+  (2, 'McDonald\'s', 2),
+  (3, 'KFC', 1),
+  (3, 'Shell', 2),
+  (3, 'Petron', 3),
+  (4, 'Burger King', 1),
+  (4, 'Mang Inasal', 2),
+  (5, 'Chowking', 1),
+  (5, 'Greenwich', 2),
+  (5, 'Wendy\'s', 3),
+  (6, 'Jollibee', 1),
+  (6, 'Caltex', 2),
+  (7, 'Shell', 1),
+  (7, 'McDonald\'s', 2),
+  (7, 'Burder King', 3),
+  (8, 'Mang Inasal', 1),
+  (8, 'Jollibee', 2),
+  (9, 'Chowking', 1),
+  (9, 'Petron', 2),
+  (9, 'Caltex', 3),
+  (10, 'KFC', 1),
+  (10, 'Jollibee', 2);
+
+INSERT INTO
+  runs
+VALUES
+  (1, 1, '2025-01-01', 3600, 100, 500, 100),
+  (1, 2, '2025-02-05', 3500, 99, 499, 101),
+  (1, 3, '2025-03-10', 3400, 98, 498, 102),
+  (1, 4, '2025-04-20', 3300, 97, 497, 103);
+
+INSERT INTO
+  runs (
+    user_id,
+    route_id,
+    duration_seconds,
+    calories,
+    steps,
+    avg_heart_rate
+  )
+VALUES
+  (1, 5, 3200, 96, 496, 104),
+  (2, 1, 3600, 100, 500, 100),
+  (3, 2, 3500, 99, 499, 101),
+  (4, 3, 3400, 98, 498, 102),
+  (5, 4, 3300, 97, 497, 103),
+  (6, 5, 3200, 96, 496, 104);
+
+INSERT INTO
+  subscriptions (user_id, plan, method, start_date)
+VALUES
+  (1, 'MONTHLY', 'CARD', '2023-01-01'),
+  (1, 'YEARLY', 'CARD', '2024-03-05'),
+  (1, 'MONTHLY', 'CARD', '2025-01-01'),
+  (1, 'MONTHLY', 'CASH', '2025-02-20'),
+  (1, 'MONTHLY', 'CARD', '2025-10-01'),
+  (2, 'MONTHLY', 'CARD', '2023-01-01'),
+  (3, 'YEARLY', 'CARD', '2024-03-05'),
+  (4, 'MONTHLY', 'CARD', '2025-01-01'),
+  (5, 'MONTHLY', 'CASH', '2025-02-20'),
+  (6, 'MONTHLY', 'CARD', '2025-10-01');
