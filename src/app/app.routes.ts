@@ -28,7 +28,7 @@ export const routes: Routes = [
   {
     path: "profile",
     component: Profile,
-    // canActivate: [authGuard],
+    canActivate: [authGuard],
   },
   {
     path: "user/:id",
