@@ -6,25 +6,44 @@ import { toSignal } from "@angular/core/rxjs-interop";
 import { AsyncPipe } from "@angular/common";
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 import {
+  faBolt,
+  faClock,
+  faHeart,
   faPersonRunning,
   faRulerHorizontal,
+  faShoePrints,
 } from "@fortawesome/free-solid-svg-icons";
 import { LocationsList } from "../../locations/locations-list/locations-list";
 import { LocationEntry } from "../../db/entry/location-entry";
 import { RunEntry } from "../../db/entry/run-entry";
 import { UsersList } from "../../users/users-list/users-list";
 import { Session } from "../../session";
-import { FormControl, FormGroup, Validators } from "@angular/forms";
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
 
 @Component({
   selector: "app-route",
-  imports: [LocationsList, AsyncPipe, FontAwesomeModule, UsersList],
+  imports: [
+    LocationsList,
+    UsersList,
+    ReactiveFormsModule,
+    AsyncPipe,
+    FontAwesomeModule,
+  ],
   templateUrl: "./route.html",
   styleUrl: "./route.css",
 })
 export class Route {
   public readonly faRulerHorizontal = faRulerHorizontal;
   public readonly faPersonRunning = faPersonRunning;
+  public readonly faClock = faClock;
+  public readonly faBolt = faBolt;
+  public readonly faShoePrints = faShoePrints;
+  public readonly faHeart = faHeart;
 
   public readonly entry;
   public readonly locationsList;

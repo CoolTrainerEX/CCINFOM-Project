@@ -33,57 +33,70 @@
     </a>
   </div>
 </app-users-list>
-<!-- <div class="fab">
+<div class="fab">
   <button class="btn btn-lg btn-circle btn-accent" (click)="modal.showModal()">
     <fa-icon [icon]="faPersonRunning"></fa-icon>
   </button>
 </div>
 <dialog #modal class="modal">
-  <div class="modal-box bg-base-200">
-    <h2 class="card-title">Register</h2>
-    <form [formGroup]="logForm" (submit)="log()" class="space-y-4">
-      <label class="input validator w-full">
-        <fa-icon [icon]="faUser"></fa-icon>
-        <input
-          type="text"
-          placeholder="Username"
-          formControlName="name"
-          required
-        />
-      </label>
-      <label class="input validator w-full">
-        <fa-icon [icon]="faKey"></fa-icon>
-        <input
-          type="password"
-          placeholder="Password"
-          formControlName="password"
-          required
-        />
-      </label>
-      <label class="input validator w-full">
-        <fa-icon [icon]="faRulerVertical"></fa-icon>
-        <input
-          type="number"
-          placeholder="Height"
-          formControlName="height"
-          required
-          min="0"
-        />
-      </label>
-      <label class="input validator w-full">
-        <fa-icon [icon]="faWeightHanging"></fa-icon>
-        <input
-          type="number"
-          placeholder="Weight"
-          formControlName="weight"
-          required
-          min="0"
-        />
-      </label>
-      <button type="submit" class="btn btn-primary w-full">Register</button>
-    </form>
+  <div class="modal-box bg-base-200 card">
+    <div class="card-body">
+      <h2 class="card-title">Log</h2>
+      <form
+        [formGroup]="logForm"
+        (submit)="log(); modal.close();"
+        class="space-y-4"
+      >
+        <label class="input validator w-full">
+          <fa-icon [icon]="faClock"></fa-icon>
+          <input
+            type="number"
+            placeholder="Duration (seconds)"
+            formControlName="duration_seconds"
+            required
+            min="0"
+            step="any"
+          />
+        </label>
+        <label class="input validator w-full">
+          <fa-icon [icon]="faBolt"></fa-icon>
+          <input
+            type="number"
+            placeholder="Calories"
+            formControlName="calories"
+            required
+            min="0"
+            step="any"
+          />
+        </label>
+        <label class="input validator w-full">
+          <fa-icon [icon]="faShoePrints"></fa-icon>
+          <input
+            type="number"
+            placeholder="Steps"
+            formControlName="steps"
+            required
+            min="0"
+          />
+        </label>
+        <label class="input validator w-full">
+          <fa-icon [icon]="faHeart"></fa-icon>
+          <input
+            type="number"
+            placeholder="Average Heart Rate"
+            formControlName="avg_heart_rate"
+            required
+            min="0"
+            step="any"
+          />
+        </label>
+        <div class="card-actions justify-end">
+          <input type="submit" class="btn btn-primary" value="Log" />
+        </div>
+      </form>
+    </div>
   </div>
   <form method="dialog" class="modal-backdrop">
     <button>close</button>
   </form>
-</dialog> -->
+</dialog>
