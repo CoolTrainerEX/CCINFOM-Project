@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, computed } from "@angular/core";
 import { Db } from "../../db/db";
 import { Session } from "../../session";
 import { RunEntry } from "../../db/entry/run-entry";
@@ -19,16 +19,16 @@ export class Run {
   public readonly faAngleUp = faAngleUp;
   public readonly faPlus = faPlus;
 
-  public readonly runsList;
+  public readonly runsList = computed(() =>
+    this.db.read({
+      entry: RunEntry,
+      clause: "WHERE runs.user_id = ?",
+      bindValues: [this.session.user()?.id],
+    }),
+  );
 
   public constructor(
     private readonly db: Db,
     private readonly session: Session,
-  ) {
-    this.runsList = db.read({
-      entry: RunEntry,
-      clause: "WHERE runs.user_id = ?",
-      bindValues: [session.user()?.id],
-    });
-  }
+  ) {}
 }

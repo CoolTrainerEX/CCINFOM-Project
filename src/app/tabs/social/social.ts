@@ -14,7 +14,16 @@ import { AsyncPipe } from "@angular/common";
 })
 export class Social {
   public readonly overallLeaderboard;
-  public readonly followingLeaderboard;
+
+  public readonly followingLeaderboard = computed(() =>
+    this.db.read({
+      entry: LeaderboardEntry,
+      clause:
+        "WHERE leaderboards.date = CURDATE() AND leaderboards.user_id IN (SELECT f.follow_id FROM followings f WHERE f.user_id = ?) ORDER BY leaderboards.value DESC",
+      bindValues: [this.session.user()?.id],
+    }),
+  );
+
   public tab: "overall" | "following" = "overall";
 
   public constructor(
@@ -26,15 +35,6 @@ export class Social {
       clause:
         "WHERE leaderboards.date = CURDATE() ORDER BY leaderboards.value DESC",
     });
-
-    this.followingLeaderboard = computed(() =>
-      db.read({
-        entry: LeaderboardEntry,
-        clause:
-          "WHERE leaderboards.date = CURDATE() AND leaderboards.user_id IN (SELECT f.follow_id FROM followings f WHERE f.user_id = ?) ORDER BY leaderboards.value DESC",
-        bindValues: [session.user()?.id],
-      }),
-    );
   }
 
   public get leaderboard() {

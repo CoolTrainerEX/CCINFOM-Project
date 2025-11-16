@@ -40,8 +40,8 @@ export class Login {
   public readonly registerForm = new FormGroup({
     name: new FormControl("", Validators.required),
     password: new FormControl("", Validators.required),
-    height: new FormControl("", [Validators.required, Validators.min(0)]),
-    weight: new FormControl("", [Validators.required, Validators.min(0)]),
+    height: new FormControl(NaN, [Validators.required, Validators.min(0)]),
+    weight: new FormControl(NaN, [Validators.required, Validators.min(0)]),
   });
 
   public constructor(

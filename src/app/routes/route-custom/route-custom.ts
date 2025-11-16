@@ -35,7 +35,7 @@ export class RouteCustom {
 
   public readonly routeForm = new FormGroup({
     name: new FormControl("", Validators.required),
-    distance: new FormControl("", [Validators.required, Validators.min(0)]),
+    distance: new FormControl(NaN, [Validators.required, Validators.min(0)]),
   });
 
   public error?: Error;
@@ -71,10 +71,10 @@ export class RouteCustom {
     }
 
     const { lastInsertId } = await this.db.create(RouteEntry, [
-      Object.assign(new RouteEntry(), {
+      {
         ...this.routeForm.value,
         user_id: this.session.user()?.id,
-      }),
+      } as RouteEntry,
     ]);
 
     this.db.create(

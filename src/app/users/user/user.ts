@@ -1,5 +1,10 @@
-import { Component, computed, signal } from "@angular/core";
-import { ActivatedRoute } from "@angular/router";
+import {
+  Component,
+  computed,
+  input,
+  numberAttribute,
+  signal,
+} from "@angular/core";
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 import {
   faRulerVertical,
@@ -9,7 +14,6 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { Db } from "../../db/db";
 import { UserEntry } from "../../db/entry/user-entry";
-import { toSignal } from "@angular/core/rxjs-interop";
 import { AsyncPipe } from "@angular/common";
 import { Stats } from "../../stats/stats";
 import { RunsList } from "../../runs/runs-list/runs-list";
@@ -27,80 +31,78 @@ import { LeaderboardEntry } from "../../db/entry/leaderboard-entry";
   styleUrl: "./user.css",
 })
 export class User {
+  /**
+   * User ID
+   *
+   * @author Justin Ryan Uy
+   */
+  public readonly id = input.required<number>();
+
   public readonly faRulerVertical = faRulerVertical;
   public readonly faWeightHanging = faWeightHanging;
   public readonly faUserPlus = faUserPlus;
   public readonly faUserMinus = faUserMinus;
 
-  public readonly entry;
-  public readonly runsList;
-  public readonly routesList;
-  public readonly stats;
-  public readonly canFollow;
+  public readonly entry = computed(
+    async () =>
+      (
+        await this.db.read({
+          entry: UserEntry,
+          clause: "WHERE users.id = ?",
+          bindValues: [this.id()],
+        })
+      )[0],
+  );
+
+  public readonly runsList = computed(async () =>
+    this.db.read({
+      entry: RunEntry,
+      clause: "WHERE runs.user_id = ? ORDER BY runs.date DESC",
+      bindValues: [(await this.entry()).id],
+    }),
+  );
+
+  public readonly routesList = computed(async () =>
+    this.db.read({
+      entry: RouteEntry,
+      clause: "WHERE routes.user_id = ?",
+      bindValues: [(await this.entry()).id],
+    }),
+  );
+
+  public readonly stats = computed(async () =>
+    this.db.read({
+      entry: LeaderboardEntry,
+      clause: "WHERE leaderboards.user_id = ? ORDER BY leaderboards.date DESC",
+      bindValues: [(await this.entry()).id],
+    }),
+  );
+
+  public readonly canFollow = computed(async () => {
+    this.updateCanFollow();
+
+    if (this.session.user()?.id === (await this.entry()).id) return 0;
+
+    if (
+      (
+        await this.db.read({
+          entry: FollowingEntry,
+          clause: "WHERE followings.user_id = ? AND followings.follow_id = ?",
+          bindValues: [this.session.user()?.id, (await this.entry()).id],
+        })
+      ).length
+    )
+      return 1;
+
+    return 2;
+  });
+
   private readonly updateCanFollow = signal(false);
 
   public constructor(
-    private readonly route: ActivatedRoute,
     private readonly db: Db,
     private readonly session: Session,
-  ) {
-    const params = toSignal(route.params);
-
-    this.entry = computed(
-      async () =>
-        (
-          await db.read({
-            entry: UserEntry,
-            clause: "WHERE users.id = ?",
-            bindValues: [params()!["id"]],
-          })
-        )[0],
-    );
-
-    this.runsList = computed(async () =>
-      db.read({
-        entry: RunEntry,
-        clause: "WHERE runs.user_id = ? ORDER BY runs.date DESC",
-        bindValues: [(await this.entry()).id],
-      }),
-    );
-
-    this.routesList = computed(async () =>
-      db.read({
-        entry: RouteEntry,
-        clause: "WHERE routes.user_id = ?",
-        bindValues: [(await this.entry()).id],
-      }),
-    );
-
-    this.stats = computed(async () =>
-      db.read({
-        entry: LeaderboardEntry,
-        clause:
-          "WHERE leaderboards.user_id = ? ORDER BY leaderboards.date DESC",
-        bindValues: [(await this.entry()).id],
-      }),
-    );
-
-    this.canFollow = computed(async () => {
-      this.updateCanFollow();
-
-      if (this.session.user()?.id === (await this.entry()).id) return 0;
-
-      if (
-        (
-          await this.db.read({
-            entry: FollowingEntry,
-            clause: "WHERE followings.user_id = ? AND followings.follow_id = ?",
-            bindValues: [this.session.user()?.id, (await this.entry()).id],
-          })
-        ).length
-      )
-        return 1;
-
-      return 2;
-    });
-  }
+  ) {}
 
   /**
    * Follows the user

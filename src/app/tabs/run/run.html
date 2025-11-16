@@ -9,4 +9,4 @@
     <fa-icon [icon]="faPlus" routerLink="/route/custom"></fa-icon>
   </button>
 </div>
-<app-runs-list [list]="(runsList | async)!">My runs</app-runs-list>
+<app-runs-list [list]="(runsList() | async)!">My runs</app-runs-list>

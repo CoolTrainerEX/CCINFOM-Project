@@ -1,8 +1,7 @@
-import { Component, computed } from "@angular/core";
-import { ActivatedRoute, RouterLink } from "@angular/router";
+import { Component, computed, input } from "@angular/core";
+import { RouterLink } from "@angular/router";
 import { RouteEntry } from "../../db/entry/route-entry";
 import { Db } from "../../db/db";
-import { toSignal } from "@angular/core/rxjs-interop";
 import { AsyncPipe } from "@angular/common";
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 import {
@@ -39,6 +38,13 @@ import {
   styleUrl: "./route.css",
 })
 export class Route {
+  /**
+   * User ID
+   *
+   * @author Justin Ryan Uy
+   */
+  public readonly id = input.required<number>();
+
   public readonly faRulerHorizontal = faRulerHorizontal;
   public readonly faPersonRunning = faPersonRunning;
   public readonly faClock = faClock;
@@ -46,72 +52,65 @@ export class Route {
   public readonly faShoePrints = faShoePrints;
   public readonly faHeart = faHeart;
 
-  public readonly entry;
-  public readonly locationsList;
-  public readonly overallUsers;
-  public readonly followingUsers;
+  public readonly entry = computed(
+    async () =>
+      (
+        await this.db.read({
+          entry: RouteEntry,
+          clause: "WHERE routes.id = ?",
+          bindValues: [this.id()],
+        })
+      )[0],
+  );
+
+  public readonly locationsList = computed(async () =>
+    this.db.read({
+      entry: LocationEntry,
+      clause: "WHERE locations.route_id = ? ORDER BY locations.sequence",
+      bindValues: [(await this.entry()).id],
+    }),
+  );
+
+  public readonly overallUsers = computed(async () =>
+    (
+      await this.db.read({
+        entry: RunEntry,
+        clause: "WHERE runs.route_id = ? ORDER BY runs.date DESC",
+        bindValues: [(await this.entry()).id],
+      })
+    ).map((value) => value.user!),
+  );
+
+  public readonly followingUsers = computed(async () =>
+    (
+      await this.db.read({
+        entry: RunEntry,
+        clause:
+          "WHERE runs.route_id = ? AND runs.user_id IN (SELECT f.follow_id FROM followings f WHERE f.user_id = ?) ORDER BY runs.date DESC",
+        bindValues: [(await this.entry()).id, this.session.user()?.id],
+      })
+    ).map((value) => value.user!),
+  );
+
   public tab: "overall" | "following" = "overall";
 
   public readonly logForm = new FormGroup({
-    duration_seconds: new FormControl("", [
+    duration_seconds: new FormControl(NaN, [
       Validators.required,
       Validators.min(0),
     ]),
-    calories: new FormControl("", [Validators.required, Validators.min(0)]),
-    steps: new FormControl("", [Validators.required, Validators.min(0)]),
-    avg_heart_rate: new FormControl("", [
+    calories: new FormControl(NaN, [Validators.required, Validators.min(0)]),
+    steps: new FormControl(NaN, [Validators.required, Validators.min(0)]),
+    avg_heart_rate: new FormControl(NaN, [
       Validators.required,
       Validators.min(0),
     ]),
   });
 
   public constructor(
-    private readonly route: ActivatedRoute,
     private readonly db: Db,
     private readonly session: Session,
-  ) {
-    const params = toSignal(route.params);
-
-    this.entry = computed(
-      async () =>
-        (
-          await db.read({
-            entry: RouteEntry,
-            clause: "WHERE routes.id = ?",
-            bindValues: [params()!["id"]],
-          })
-        )[0],
-    );
-
-    this.locationsList = computed(async () =>
-      db.read({
-        entry: LocationEntry,
-        clause: "WHERE locations.route_id = ? ORDER BY locations.sequence",
-        bindValues: [(await this.entry()).id],
-      }),
-    );
-
-    this.overallUsers = computed(async () =>
-      (
-        await db.read({
-          entry: RunEntry,
-          clause: "WHERE runs.route_id = ? ORDER BY runs.date DESC",
-          bindValues: [(await this.entry()).id],
-        })
-      ).map((value) => value.user!),
-    );
-
-    this.followingUsers = computed(async () =>
-      (
-        await db.read({
-          entry: RunEntry,
-          clause:
-            "WHERE runs.route_id = ? AND runs.user_id IN (SELECT f.follow_id FROM followings f WHERE f.user_id = ?) ORDER BY runs.date DESC",
-          bindValues: [(await this.entry()).id, session.user()?.id],
-        })
-      ).map((value) => value.user!),
-    );
-  }
+  ) {}
 
   public get usersList() {
     switch (this.tab) {
@@ -133,11 +132,11 @@ export class Route {
     if (this.logForm.invalid) return;
 
     this.db.create(RunEntry, [
-      Object.assign(new RunEntry(), {
+      {
         ...this.logForm.value,
         user_id: this.session.user()?.id,
         route_id: (await this.entry()).id,
-      }),
+      } as RunEntry,
     ]);
   }
 }

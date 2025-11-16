@@ -1,1 +1,81 @@
-<p>profile works!</p>
+<div role="tablist" class="tabs tabs-border mb-4">
+  <a
+    role="tab"
+    class="tab"
+    [class.tab-active]="tab === 'stats'"
+    (click)="tab = 'stats'"
+  >
+    Stats
+  </a>
+  <a
+    role="tab"
+    class="tab"
+    [class.tab-active]="tab === 'account'"
+    (click)="tab = 'account'"
+  >
+    Account
+  </a>
+  <a
+    role="tab"
+    class="tab"
+    [class.tab-active]="tab === 'subscription'"
+    (click)="tab = 'subscription'"
+  >
+    Subscription
+  </a>
+</div>
+@switch (tab) { @case ("stats") {
+<app-user [id]="userId()!"></app-user>
+} @case ("account") {
+<div class="card bg-base-200 m-auto w-96 shadow-xl">
+  <div class="card-body">
+    <h2 class="card-title">Update information</h2>
+    <form
+      [formGroup]="updateForm"
+      (submit)="update()"
+      class="flex flex-col gap-4"
+    >
+      <label class="input validator w-full">
+        <fa-icon [icon]="faUser"></fa-icon>
+        <input type="text" placeholder="Username" formControlName="name" />
+      </label>
+      <label class="input validator w-full">
+        <fa-icon [icon]="faKey"></fa-icon>
+        <input
+          type="password"
+          placeholder="Password"
+          formControlName="password"
+        />
+      </label>
+      <label class="input validator w-full">
+        <fa-icon [icon]="faRulerVertical"></fa-icon>
+        <input
+          type="number"
+          placeholder="Height"
+          formControlName="height"
+          min="0"
+          step="any"
+        />
+      </label>
+      <label class="input validator w-full">
+        <fa-icon [icon]="faWeightHanging"></fa-icon>
+        <input
+          type="number"
+          placeholder="Weight"
+          formControlName="weight"
+          min="0"
+          step="any"
+        />
+      </label>
+      <div class="card-actions justify-end">
+        <input type="submit" class="btn btn-primary" value="Update" />
+      </div>
+    </form>
+    @if (error) {
+    <div role="alert" class="alert alert-error mt-4">
+      <span>{{ error.message }}</span>
+    </div>
+    }
+  </div>
+</div>
+} @case ("subscription") {} }
