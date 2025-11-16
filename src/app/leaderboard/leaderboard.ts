@@ -6,10 +6,11 @@ import {
   faRulerHorizontal,
   faShoePrints,
 } from "@fortawesome/free-solid-svg-icons";
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: "app-leaderboard",
-  imports: [FontAwesomeModule],
+  imports: [RouterLink, FontAwesomeModule],
   templateUrl: "./leaderboard.html",
   styleUrl: "./leaderboard.css",
 })

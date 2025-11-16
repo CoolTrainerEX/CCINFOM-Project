@@ -3,7 +3,9 @@
 </div>
 <div class="divider"></div>
 <div class="flex w-full flex-col lg:flex-row">
-  <app-runs-list [list]="(runsList() | async)!">Recent runs</app-runs-list>
+  <app-runs-list [list]="(runsList() | async)!" class="grow">
+    Recent runs
+  </app-runs-list>
   <div class="divider lg:divider-horizontal"></div>
-  <app-stats></app-stats>
+  <app-stats [list]="(stats() | async)!" class="grow">Recent stats</app-stats>
 </div>

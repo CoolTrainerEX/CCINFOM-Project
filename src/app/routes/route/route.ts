@@ -1,5 +1,5 @@
 import { Component, computed } from "@angular/core";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, RouterLink } from "@angular/router";
 import { RouteEntry } from "../../db/entry/route-entry";
 import { Db } from "../../db/db";
 import { toSignal } from "@angular/core/rxjs-interop";
@@ -33,7 +33,8 @@ import {
     ReactiveFormsModule,
     AsyncPipe,
     FontAwesomeModule,
-  ],
+    RouterLink
+],
   templateUrl: "./route.html",
   styleUrl: "./route.css",
 })

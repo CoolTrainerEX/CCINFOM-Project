@@ -1,6 +1,8 @@
 <div class="prose">
   <h1>{{ (entry() | async)?.name }}</h1>
-  <h2>{{ (entry() | async)?.user?.name }}</h2>
+  <a [routerLink]="['/user', (entry() | async)?.user_id]" class="link link-secondary">
+    <h2>{{ (entry() | async)?.user?.name }}</h2>
+  </a>
   <div class="flex w-full flex-col gap-4 lg:flex-row">
     <span class="badge badge-primary">
       <fa-icon [icon]="faRulerHorizontal"></fa-icon>

@@ -18,6 +18,7 @@ import { RunEntry } from "../../db/entry/run-entry";
 import { RouteEntry } from "../../db/entry/route-entry";
 import { Session } from "../../session";
 import { FollowingEntry } from "../../db/entry/following-entry";
+import { LeaderboardEntry } from "../../db/entry/leaderboard-entry";
 
 @Component({
   selector: "app-user",
@@ -34,6 +35,7 @@ export class User {
   public readonly entry;
   public readonly runsList;
   public readonly routesList;
+  public readonly stats;
   public readonly canFollow;
   private readonly updateCanFollow = signal(false);
 
@@ -58,7 +60,7 @@ export class User {
     this.runsList = computed(async () =>
       db.read({
         entry: RunEntry,
-        clause: "WHERE runs.user_id = ?",
+        clause: "WHERE runs.user_id = ? ORDER BY runs.date DESC",
         bindValues: [(await this.entry()).id],
       }),
     );
@@ -67,6 +69,15 @@ export class User {
       db.read({
         entry: RouteEntry,
         clause: "WHERE routes.user_id = ?",
+        bindValues: [(await this.entry()).id],
+      }),
+    );
+
+    this.stats = computed(async () =>
+      db.read({
+        entry: LeaderboardEntry,
+        clause:
+          "WHERE leaderboards.user_id = ? ORDER BY leaderboards.date DESC",
         bindValues: [(await this.entry()).id],
       }),
     );

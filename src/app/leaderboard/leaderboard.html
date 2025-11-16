@@ -30,18 +30,20 @@
   </li>
   @for (leaderboard of filterList; track leaderboard.user_id + "-" +
   leaderboard.metric + "-" + leaderboard.date) {
-  <li class="list-row">
-    <div class="font-thin tabular-nums opacity-30">{{ $index + 1 }}</div>
-    <div>{{ leaderboard.user.name }}</div>
-    <span class="badge badge-primary tabular-nums">
-      @switch (leaderboard.metric){ @case ("DISTANCE") {
-      <fa-icon [icon]="faRulerHorizontal"></fa-icon>
-      } @case ("CALORIES") {
-      <fa-icon [icon]="faBolt"></fa-icon>
-      } @case ("STEPS") {
-      <fa-icon [icon]="faShoePrints"></fa-icon>
-      } } {{ leaderboard.value }}
-    </span>
-  </li>
+  <a [routerLink]="['/user', leaderboard.user_id]">
+    <li class="list-row">
+      <div class="font-thin tabular-nums opacity-30">{{ $index + 1 }}</div>
+      <div>{{ leaderboard.user.name }}</div>
+      <span class="badge badge-primary tabular-nums">
+        @switch (leaderboard.metric){ @case ("DISTANCE") {
+        <fa-icon [icon]="faRulerHorizontal"></fa-icon>
+        } @case ("CALORIES") {
+        <fa-icon [icon]="faBolt"></fa-icon>
+        } @case ("STEPS") {
+        <fa-icon [icon]="faShoePrints"></fa-icon>
+        } } {{ leaderboard.value }}
+      </span>
+    </li>
+  </a>
   }
 </ul>

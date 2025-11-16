@@ -24,7 +24,7 @@
   </app-routes-list>
 </div>
 <div class="divider"></div>
-<app-stats></app-stats>
+<app-stats [list]="(stats() | async)!">Stats</app-stats>
 <div class="fab">
   @switch (canFollow() | async) { @case (1) {
   <button class="btn btn-lg btn-circle btn-error" (click)="unfollow()">
