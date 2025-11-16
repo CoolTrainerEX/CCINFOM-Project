@@ -1,1 +1,24 @@
-<p>social works!</p>
+<app-leaderboard [list]="(leaderboard | async)!">
+  Today
+  <div role="tablist" class="tabs tabs-border">
+    <a
+      role="tab"
+      class="tab"
+      [class.tab-active]="tab === 'overall'"
+      (click)="tab = 'overall'"
+    >
+      Overall
+    </a>
+    <a
+      role="tab"
+      class="tab"
+      [class.tab-active]="tab === 'following'"
+      (click)="tab = 'following'"
+    >
+      Following
+    </a>
+  </div>
+</app-leaderboard>
+<div class="fab">
+  <app-users-search [query]="{}"></app-users-search>
+</div>

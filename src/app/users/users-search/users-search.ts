@@ -25,8 +25,8 @@ export class UsersSearch {
       ...this.query(),
       entry: UserEntry,
       clause: (this.query().clause
-        ? this.query().clause + " AND routes.name LIKE ?"
-        : "WHERE routes.name LIKE ?") as SearchQuery<UserEntry>["clause"],
+        ? this.query().clause + " AND users.name LIKE ?"
+        : "WHERE users.name LIKE ?") as SearchQuery<UserEntry>["clause"],
     }),
   );
 

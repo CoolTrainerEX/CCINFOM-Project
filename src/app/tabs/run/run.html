@@ -1,1 +1,12 @@
-<p>run works!</p>
+<div class="fab">
+  <div tabindex="0" role="button" class="btn btn-circle btn-accent">
+    <fa-icon [icon]="faAngleUp"></fa-icon>
+  </div>
+  <div class="fab-main-action">
+    <app-routes-search [query]="{}"></app-routes-search>
+  </div>
+  <button class="btn btn-accent btn-circle">
+    <fa-icon [icon]="faPlus" routerLink="/route/custom"></fa-icon>
+  </button>
+</div>
+<app-runs-list [list]="(runsList | async)!">My runs</app-runs-list>
