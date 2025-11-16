@@ -58,7 +58,12 @@ export class Login {
    * @returns `void`
    */
   public async login() {
-    if (this.loginForm.invalid) return;
+    delete this.error;
+
+    if (this.loginForm.invalid) {
+      this.error = new Error("Invalid fields.");
+      return;
+    }
 
     if (
       !(await this.session.login(
@@ -82,7 +87,12 @@ export class Login {
    * @returns `void`
    */
   public async register() {
-    if (this.registerForm.invalid) return;
+    delete this.error;
+
+    if (this.registerForm.invalid) {
+      this.error = new Error("Invalid fields.");
+      return;
+    }
 
     try {
       await this.db.create(UserEntry, [this.registerForm.value as UserEntry]);

@@ -1,1 +1,47 @@
-<p>route-custom works!</p>
+<form [formGroup]="routeForm" (submit)="add()">
+  <div class="flex flex-col gap-4 lg:flex-row">
+    <label class="input validator w-full">
+      <fa-icon [icon]="faMap"></fa-icon>
+      <input type="text" placeholder="Name" formControlName="name" required />
+    </label>
+    <label class="input validator w-full">
+      <fa-icon [icon]="faRulerHorizontal"></fa-icon>
+      <input
+        type="number"
+        placeholder="Distance"
+        formControlName="distance"
+        required
+        min="0"
+        step="any"
+      />
+    </label>
+  </div>
+  <div class="fab">
+    <button type="submit" class="btn btn-circle btn-accent">
+      <fa-icon [icon]="faCheck"></fa-icon>
+    </button>
+  </div>
+</form>
+<div class="divider"></div>
+<app-locations-list [list]="locationsList">
+  <div class="join w-full">
+    <input
+      class="input input-neutral join-item"
+      type="text"
+      placeholder="Add location"
+      [formControl]="locationInput"
+      required
+    />
+    <button class="btn btn-success join-item" (click)="addLocation()">
+      <fa-icon [icon]="faPlus"></fa-icon>
+    </button>
+    <button class="btn btn-error join-item" (click)="locationsList.pop()">
+      <fa-icon [icon]="faMinus"></fa-icon>
+    </button>
+  </div>
+  @if (error) {
+  <div role="alert" class="alert alert-error mt-4">
+    <span>{{ error.message }}</span>
+  </div>
+  }
+</app-locations-list>

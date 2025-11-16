@@ -1,4 +1,4 @@
-<div class="prose">
+<section class="prose">
   <h1>{{ (entry() | async)?.name }}</h1>
   <a [routerLink]="['/user', (entry() | async)?.user_id]" class="link link-secondary">
     <h2>{{ (entry() | async)?.user?.name }}</h2>
@@ -10,7 +10,7 @@
       async)?.distance }} km
     </span>
   </div>
-</div>
+</section>
 <div class="divider"></div>
 <app-locations-list [list]="(locationsList() | async)!">
   Locations

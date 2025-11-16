@@ -1,4 +1,4 @@
-<div class="prose">
+<section class="prose">
   <h1>{{ (entry() | async)?.name }}</h1>
   <div class="flex w-full flex-col gap-4 lg:flex-row">
     <span class="badge badge-primary">
@@ -12,7 +12,7 @@
       async)?.weight }} kg
     </span>
   </div>
-</div>
+</section>
 <div class="divider"></div>
 <div class="flex w-full flex-col lg:flex-row">
   <app-runs-list [list]="(runsList() | async)!" class="grow">
@@ -31,7 +31,7 @@
     <fa-icon [icon]="faUserMinus"></fa-icon>
   </button>
   } @case (2) {
-  <button class="btn btn-lg btn-circle btn-accent" (click)="follow()">
+  <button class="btn btn-lg btn-circle btn-success" (click)="follow()">
     <fa-icon [icon]="faUserPlus"></fa-icon>
   </button>
   } }

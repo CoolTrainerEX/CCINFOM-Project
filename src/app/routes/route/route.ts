@@ -33,8 +33,8 @@ import {
     ReactiveFormsModule,
     AsyncPipe,
     FontAwesomeModule,
-    RouterLink
-],
+    RouterLink,
+  ],
   templateUrl: "./route.html",
   styleUrl: "./route.css",
 })
@@ -133,11 +133,11 @@ export class Route {
     if (this.logForm.invalid) return;
 
     this.db.create(RunEntry, [
-      {
-        ...Object.assign(new RunEntry(), this.logForm.value),
+      Object.assign(new RunEntry(), {
+        ...this.logForm.value,
         user_id: this.session.user()?.id,
         route_id: (await this.entry()).id,
-      } as RunEntry,
+      }),
     ]);
   }
 }

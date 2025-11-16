@@ -10,10 +10,10 @@ import { RouteEntry } from "./route-entry";
 export class LocationEntry {
   public static readonly data: EntryData;
 
-  @Column({ create: true, read: true }) public readonly route_id?: number;
-  @Column({ create: true, read: true, update: true })
+  @Column({ create: true, read: true }) public readonly route_id!: number;
+  @Column({ create: true, read: true })
   public readonly name!: string;
-  @Column({ create: true, read: true }) public readonly sequence?: number;
+  @Column({ create: true, read: true }) public readonly sequence!: number;
 
   @Join(RouteEntry, "route_id", "id") public readonly route?: RouteEntry;
 }
