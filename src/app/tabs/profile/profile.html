@@ -79,6 +79,70 @@
   </div>
 </div>
 } @case ("subscription") {
+<section class="prose">
+  <h1>Subscription</h1>
+  @if (userSubscription() | async){
+  <h2>{{ (userSubscription() | async)?.plan | titlecase }}</h2>
+  <div class="flex flex-col gap-4 lg:flex-row">
+    <span class="badge badge-primary whitespace-nowrap">
+      <fa-icon [icon]="faCalendarCheck"></fa-icon>
+      <strong class="text-primary-content">Start Date:</strong> {{
+      (userSubscription() | async)?.start_date | date:"short" }}
+    </span>
+    <span class="badge badge-primary whitespace-nowrap">
+      <fa-icon [icon]="faCalendarXmark"></fa-icon>
+      <strong class="text-primary-content">End Date:</strong> {{
+      (userSubscription() | async)?.end_date | date:"short" }}
+    </span>
+    <span class="badge badge-primary">
+      <fa-icon [icon]="faMoneyBill"></fa-icon>
+      <strong class="text-primary-content">Method:</strong> {{
+      (userSubscription() | async)?.method | titlecase }}
+    </span>
+    <span class="badge badge-primary">
+      <fa-icon [icon]="faMoneyBill"></fa-icon>
+      <strong class="text-primary-content">Price:</strong> {{
+      (userSubscription() | async)?.subscription_detail?.price | number:"1.2-2"
+      }}
+    </span>
+  </div>
+  }
+</section>
+<div class="divider"></div>
+<form
+  [formGroup]="subscribeForm"
+  (submit)="subscribe()"
+  class="flex flex-col gap-4 lg:flex-row"
+>
+  <select formControlName="plan" class="select validator w-full grow" required>
+    <option disabled selected value="">Plan</option>
+    @for (subscriptionDetail of subscriptionDetails | async; track
+    subscriptionDetail.plan) {
+    <option [value]="subscriptionDetail.plan" class="flex gap-4">
+      {{ subscriptionDetail.plan | titlecase }}
+      <span class="badge badge-secondary">
+        <fa-icon [icon]="faCalendar"></fa-icon> {{
+        subscriptionDetail.duration_days }}
+      </span>
+      <span class="badge badge-secondary">
+        <fa-icon [icon]="faMoneyBill"></fa-icon> {{ subscriptionDetail.price |
+        number:"1.2-2" }}
+      </span>
+    </option>
+    }
+  </select>
+  <select
+    formControlName="method"
+    class="select validator w-full grow"
+    required
+  >
+    <option disabled selected value="">Method</option>
+    <option value="CASH">Cash</option>
+    <option value="CARD">Card</option>
+  </select>
+  <input type="submit" value="Subscribe" class="btn btn-primary" />
+</form>
+<div class="divider"></div>
 <app-subscriptions-list [list]="(subscriptionsList() | async)!">
   Subscription history
 </app-subscriptions-list>

@@ -1,6 +1,6 @@
 <section class="prose">
   <h1>{{ (entry() | async)?.name }}</h1>
-  <div class="flex w-full flex-col gap-4 lg:flex-row">
+  <div class="flex flex-col gap-4 lg:flex-row">
     <span class="badge badge-primary">
       <fa-icon [icon]="faRulerVertical"></fa-icon>
       <strong class="text-primary-content">Height:</strong> {{ (entry() |

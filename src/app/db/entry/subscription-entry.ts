@@ -1,5 +1,4 @@
 import { Column, EntryData, Join, Table } from "./entry";
-import { Db } from "../db";
 import { UserEntry } from "./user-entry";
 import { SubscriptionDetailEntry } from "./subscription-detail-entry";
 

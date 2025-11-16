@@ -59,8 +59,8 @@ CREATE TABLE IF NOT EXISTS runs (
 
 CREATE TABLE IF NOT EXISTS subscription_details (
   plan ENUM ('MONTHLY', 'YEARLY') NOT NULL PRIMARY KEY,
-  price FLOAT NOT NULL,
-  duration_days INT UNSIGNED NOT NULL
+  duration_days INT UNSIGNED NOT NULL,
+  price FLOAT NOT NULL
 );
 
 INSERT INTO

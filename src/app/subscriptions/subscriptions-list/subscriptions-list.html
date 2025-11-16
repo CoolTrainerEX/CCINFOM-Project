@@ -15,12 +15,16 @@
       </div>
     </div>
     <span class="badge badge-primary badge-sm">
-      <fa-icon [icon]="faCalendarCheck"></fa-icon> {{ subscription.start_date |
-      date:"shortDate" }}
+      <fa-icon [icon]="faCalendarCheck"></fa-icon> {{ subscription.start_date +
+      "Z" | date:"shortDate" }}
     </span>
     <span class="badge badge-primary badge-sm">
-      <fa-icon [icon]="faCalendarXmark"></fa-icon> {{ subscription.end_date |
-      date:"shortDate" }}
+      <fa-icon [icon]="faCalendarXmark"></fa-icon> {{ subscription.end_date +
+      "Z" | date:"shortDate" }}
+    </span>
+    <span class="badge badge-primary badge-sm">
+      <fa-icon [icon]="faMoneyBill"></fa-icon> {{
+      subscription.subscription_detail?.price | number:"1.2-2" }}
     </span>
   </li>
   }
