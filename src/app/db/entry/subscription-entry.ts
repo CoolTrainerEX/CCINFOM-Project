@@ -1,6 +1,7 @@
 import { Column, EntryData, Join, Table } from "./entry";
 import { Db } from "../db";
 import { UserEntry } from "./user-entry";
+import { SubscriptionDetailEntry } from "./subscription-detail-entry";
 
 /**
  * `Database` entry for the `subscriptions` table
@@ -21,5 +22,7 @@ export class SubscriptionEntry {
   @Column({ read: true }) public readonly start_date?: Date;
   @Column({ read: true }) public readonly end_date?: Date;
 
-  @Join(UserEntry, "user_id", "id") public readonly user!: UserEntry;
+  @Join(UserEntry, "user_id", "id") public readonly user?: UserEntry;
+  @Join(SubscriptionDetailEntry, "plan", "plan")
+  public readonly subscription_detail?: SubscriptionDetailEntry;
 }

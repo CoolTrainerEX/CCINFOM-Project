@@ -78,4 +78,8 @@
     }
   </div>
 </div>
-} @case ("subscription") {} }
+} @case ("subscription") {
+<app-subscriptions-list [list]="(subscriptionsList() | async)!">
+  Subscription history
+</app-subscriptions-list>
+} }

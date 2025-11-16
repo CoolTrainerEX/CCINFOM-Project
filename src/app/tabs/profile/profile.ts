@@ -16,10 +16,19 @@ import {
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 import { UserEntry } from "../../db/entry/user-entry";
 import { User } from "../../users/user/user";
+import { SubscriptionsList } from "../../subscriptions/subscriptions-list/subscriptions-list";
+import { SubscriptionEntry } from "../../db/entry/subscription-entry";
+import { AsyncPipe } from "@angular/common";
 
 @Component({
   selector: "app-profile",
-  imports: [User, ReactiveFormsModule, FontAwesomeModule],
+  imports: [
+    User,
+    SubscriptionsList,
+    AsyncPipe,
+    ReactiveFormsModule,
+    FontAwesomeModule,
+  ],
   templateUrl: "./profile.html",
   styleUrl: "./profile.css",
 })
@@ -30,6 +39,16 @@ export class Profile {
   public readonly faWeightHanging = faWeightHanging;
 
   public readonly userId = computed(() => this.session.user()?.id);
+
+  public readonly subscriptionsList = computed(() =>
+    this.db.read({
+      entry: SubscriptionEntry,
+      clause:
+        "WHERE subscriptions.user_id = ? ORDER BY subscriptions.start_date DESC",
+      bindValues: [this.session.user()?.id],
+    }),
+  );
+
   public tab: "stats" | "account" | "subscription" = "stats";
   public error?: Error;
 
