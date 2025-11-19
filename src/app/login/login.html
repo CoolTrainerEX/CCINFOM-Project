@@ -1,107 +1,64 @@
-<div class="card bg-base-200 m-auto mt-20 w-96 shadow-xl">
-  <div class="card-body">
-    <div role="tablist" class="tabs tabs-border">
-      <a
-        role="tab"
-        class="tab"
-        [class.tab-active]="tab === 'login'"
-        (click)="tab = 'login'"
-      >
-        Login
-      </a>
-      <a
-        role="tab"
-        class="tab"
-        [class.tab-active]="tab === 'register'"
-        (click)="tab = 'register'"
-      >
-        Register
-      </a>
-    </div>
-    @switch (tab) { @case ("login") {
-    <h2 class="card-title">Login</h2>
-    <form
-      [formGroup]="loginForm"
-      (submit)="login()"
-      class="flex flex-col gap-4"
-    >
-      <label class="input validator w-full">
-        <fa-icon [icon]="faUser"></fa-icon>
-        <input
-          type="text"
-          placeholder="Username"
-          formControlName="name"
-          required
-        />
-      </label>
-      <label class="input validator w-full">
-        <fa-icon [icon]="faKey"></fa-icon>
-        <input
-          type="password"
-          placeholder="Password"
-          formControlName="password"
-          required
-        />
-      </label>
-      <div class="card-actions justify-end">
-        <input type="submit" class="btn btn-primary" value="Login" />
+<div class="flex justify-center items-center w-screen h-[calc(100vh-64px)] bg-base-100 overflow-hidden">  <div class="card bg-base-200 w-96 shadow-xl shrink-0">
+    <div class="card-body">
+      
+      <div role="tablist" class="tabs tabs-border mb-4">
+        <a role="tab" class="tab" [class.tab-active]="tab === 'login'" (click)="tab = 'login'">Login</a>
+        <a role="tab" class="tab" [class.tab-active]="tab === 'register'" (click)="tab = 'register'">Register</a>
       </div>
-    </form>
-    } @case ("register") {
-    <h2 class="card-title">Register</h2>
-    <form
-      [formGroup]="registerForm"
-      (submit)="register()"
-      class="flex flex-col gap-4"
-    >
-      <label class="input validator w-full">
-        <fa-icon [icon]="faUser"></fa-icon>
-        <input
-          type="text"
-          placeholder="Username"
-          formControlName="name"
-          required
-        />
-      </label>
-      <label class="input validator w-full">
-        <fa-icon [icon]="faKey"></fa-icon>
-        <input
-          type="password"
-          placeholder="Password"
-          formControlName="password"
-          required
-        />
-      </label>
-      <label class="input validator w-full">
-        <fa-icon [icon]="faRulerVertical"></fa-icon>
-        <input
-          type="number"
-          placeholder="Height"
-          formControlName="height"
-          required
-          min="0"
-          step="any"
-        />
-      </label>
-      <label class="input validator w-full">
-        <fa-icon [icon]="faWeightHanging"></fa-icon>
-        <input
-          type="number"
-          placeholder="Weight"
-          formControlName="weight"
-          required
-          min="0"
-          step="any"
-        />
-      </label>
-      <div class="card-actions justify-end">
-        <input type="submit" class="btn btn-primary" value="Register" />
-      </div>
-    </form>
-    } } @if (error) {
-    <div role="alert" class="alert alert-error mt-4">
-      <span>{{ error.message }}</span>
+
+      @switch (tab) { 
+        @case ("login") {
+          <h2 class="card-title text-2xl font-bold mb-2">Welcome Back!</h2>
+          <form [formGroup]="loginForm" (submit)="login()" class="flex flex-col gap-4">
+            <label class="input validator w-full flex items-center gap-2">
+              <fa-icon [icon]="faUser" class="text-gray-500"></fa-icon>
+              <input type="text" placeholder="Username" formControlName="name" required class="grow" />
+            </label>
+            <label class="input validator w-full flex items-center gap-2">
+              <fa-icon [icon]="faKey" class="text-gray-500"></fa-icon>
+              <input type="password" placeholder="Password" formControlName="password" required class="grow" />
+            </label>
+            <div class="card-actions justify-end mt-2">
+              <button type="submit" class="btn btn-primary w-full">Login</button>
+            </div>
+          </form>
+        } 
+
+        @case ("register") {
+          <h2 class="card-title text-2xl font-bold mb-2">Create Account</h2>
+          <form [formGroup]="registerForm" (submit)="register()" class="flex flex-col gap-4">
+            <label class="input validator w-full flex items-center gap-2">
+              <fa-icon [icon]="faUser" class="text-gray-500"></fa-icon>
+              <input type="text" placeholder="Username" formControlName="name" required class="grow" />
+            </label>
+            <label class="input validator w-full flex items-center gap-2">
+              <fa-icon [icon]="faKey" class="text-gray-500"></fa-icon>
+              <input type="password" placeholder="Password" formControlName="password" required class="grow" />
+            </label>
+            <div class="flex gap-2">
+              <label class="input validator w-full flex items-center gap-2">
+                <fa-icon [icon]="faRulerVertical" class="text-gray-500"></fa-icon>
+                <input type="number" placeholder="H (cm)" formControlName="height" required min="0" step="any" class="grow" />
+              </label>
+              <label class="input validator w-full flex items-center gap-2">
+                <fa-icon [icon]="faWeightHanging" class="text-gray-500"></fa-icon>
+                <input type="number" placeholder="W (kg)" formControlName="weight" required min="0" step="any" class="grow" />
+              </label>
+            </div>
+            <div class="card-actions justify-end mt-2">
+              <button type="submit" class="btn btn-primary w-full">Register</button>
+            </div>
+          </form>
+        } 
+      }
+
+      @if (error) {
+        <div role="alert" class="alert alert-error mt-4">
+          <span>{{ error.message }}</span>
+        </div>
+      }
+
     </div>
-    }
   </div>
+
 </div>

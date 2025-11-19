@@ -15,6 +15,7 @@ import {
   faRulerVertical,
   faUser,
   faWeightHanging,
+  faBolt
 } from "@fortawesome/free-solid-svg-icons";
 
 @Component({
@@ -28,6 +29,7 @@ export class Login {
   public readonly faKey = faKey;
   public readonly faRulerVertical = faRulerVertical;
   public readonly faWeightHanging = faWeightHanging;
+  public readonly faBolt = faBolt;
 
   #tab: "login" | "register" = "login";
   public error?: Error;
